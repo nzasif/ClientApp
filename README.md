@@ -2,7 +2,7 @@
 
 ## Overview
 
-CloudClinic ClientApp is the Angular frontend for the CloudClinic healthcare management system. This repository contains the legacy Angular 9 client application designed to work with a .NET Core backend api.
+CloudClinic ClientApp is the Angular frontend for the [CloudClinic](https://github.com/nzasif/CloudClinic01) healthcare management system. This repository contains the legacy Angular 9 client application designed to work with a .NET Core backend api.
 
 > Note: This is a legacy project with specific environment requirements. It is optimized for Windows 10/11 and Node.js 14.21.3 to avoid dependency and build compatibility issues.
 
@@ -58,26 +58,6 @@ CloudClinic ClientApp is the Angular frontend for the CloudClinic healthcare man
 - Node.js `14.21.3` (recommended via `nvm-windows`)
 - npm 6.x or later
 - Angular CLI 9.x
-
-## Setup
-
-From the `ClientApp` directory, install dependencies:
-
-```bash
-npm install --legacy-peer-deps
-```
-
-Start the development server:
-
-```bash
-npm start
-```
-
-Open the app in your browser:
-
-```text
-http://localhost:4200/
-```
 
 ## Legacy Build & Troubleshooting
 
@@ -136,7 +116,6 @@ If you encounter `System.ArgumentOutOfRangeException` during login, verify the b
 
 ## Common Commands
 
-- Start development server: `npm start`
 - Run via local CLI: `npx ng serve`
 - Build production bundle: `npm run build -- --prod`
 - Run unit tests: `npm test`
