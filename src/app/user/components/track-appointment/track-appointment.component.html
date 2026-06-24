@@ -1,0 +1,31 @@
+<div class="outer-container">
+    <div class="container">
+        <h2>Track Your Appointment</h2>
+        <div class="table-container">
+            <table class="my-table">
+                <thead>
+                    <tr>
+                        <th>Seq. No.</th>
+                        <th>Pat. Name</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let ap of trackAppointmentModel; let i=index"
+                    [ngClass]="{'my-appoint': ap.appointId === myAppointId}">
+                        <td>{{i+1}}</td>
+                        <td>{{ap.patName}}</td>
+                        <td [ngClass]="{
+                            'pending-appoint': ap.status === 'pending',
+                            'waiting-appoint': ap.status === 'waiting',
+                            'done-appoint': ap.status === 'done',
+                            'current-appoint': ap.status === 'current'
+                        }">
+                            {{ap.status}}
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,103 @@
+<div class="container">
+    <div class="dr-search-box">
+        <h3>Search Dr.</h3>
+        <div class="input">
+            <mat-form-field>
+                <mat-label></mat-label>
+                <input matInput [(ngModel)]="searchValue">
+            </mat-form-field> &nbsp;
+            <mat-form-field>
+                <mat-select [(ngModel)]="cityName" required>
+                    <mat-option [value]="'select a city'">Select a city</mat-option>
+                    <mat-option [value]="'Bannu'">Bannu</mat-option>
+                    <mat-option [value]="'Lahore'">Lahore</mat-option>
+                    <mat-option [value]="'Karachi'">Karachi</mat-option>
+                    <mat-option [value]="'Multan'">Multan</mat-option>
+                    <mat-option [value]="'Peshawar'">Peshawar</mat-option>
+                </mat-select>
+            </mat-form-field> &nbsp;
+            <button [disabled]="inProcess" mat-stroked-button (click)="searchDr()">Search</button> 
+        </div>
+        <div class="filters">
+            <mat-label>search by: </mat-label>
+            <mat-radio-group [(ngModel)]="searchfilter">
+                <mat-radio-button [value]="'drSpecialty'">Specialty</mat-radio-button>
+                <mat-radio-button [value]="'drName'">Name</mat-radio-button>
+            </mat-radio-group>
+        </div>
+        <p *ngIf="msg" class="error">{{msg}}</p>
+    </div>
+    <div *ngIf="drsSearchResults!=null"  class="dr-container"
+    fxLayout="column" fxLayoutAlign="center center">
+    <p class="found-results">{{drsSearchResults.totalResultsFound}} results found.</p>
+        <mat-card  class="dr-profile" *ngFor="let dr of drsSearchResults.searchedDrs">
+            <div
+            fxLayout="row"
+            fxLayoutAlign="space-between"
+            fxLayout.lt-md="column"
+            fxLayoutAlign.lt-md="center"
+            >
+                <div fxFlex="45%"
+                fxFlex.lt-md="100%"
+                fxLayout="column"
+                fxLayoutAlign="center center"
+                class="img-sec"
+                >
+                    <img [src]="dr.drProfilePicUri" alt="">
+                    <h2>Dr. {{dr.drName}}</h2>
+                </div>
+                <div fxFlex="55%"
+                fxFlex.lt-md="100%"
+                fxLayout="column"
+                fxLayoutAlign="space-between"
+                class="dr-detail">
+                    <div>
+                        <h2>Dr. Profile</h2>
+                        <p><label>Spcialty: </label> {{dr.drSpecialty}}</p>
+                        <p><label>Gender: </label> {{dr.drGender}}</p>               
+                        <p><label>Phone Number: </label>{{dr.drPhoneNumber}}</p>
+                        <p><label>Address: </label> {{dr.drAddress}}</p>
+                    </div>
+
+                    <a [routerLink]="[ viewDrDetailUrl, {drId: dr.drId} ]">View Dr. Details</a>
+                </div>
+            </div>
+        </mat-card>
+
+        <div class="paginator" fxLayout="row" fxLayoutAlign="space-between">
+            <button [disabled]="offset===0" (click)="previousResults()">Prev</button>
+            <b>{{drsSearchResults.totalResultsFound}} Results Found</b>
+            <button [disabled]="(totalResultsFound - offset) < 10" (click)="nextResults()">Next  </button>
+        </div>
+    </div>
+    <div *ngIf="drsSearchResults && searched" class="not-found">
+        <h1>Not found</h1>
+    </div>
+
+    <div class="top-dr-sec" *ngIf="!searched && topDrs.length > 0">
+        <h1>
+            Top Drs.
+        </h1>
+        <div
+        fxLayout="row"
+        fxLayoutAlign="space-around"
+        fxLayout.lt-md="column"
+        fxLayoutAlign.lt-md="center"
+        class="dr-container">
+            <div class="top-dr"
+            fxFlex="24%"
+            fxFlex.lt-md="100%"
+            fxLayout="column" fxLayoutAlign="center center" fxLayoutGap="10px"
+            *ngFor="let dr of topDrs">
+                <img [src]="dr.profilePicUri" alt="" width="200" height="200">
+                <h2>Dr. {{dr.drName}}</h2>
+                <p>{{dr.drSpecailty}} specailist</p>
+                <p><b>{{dr.satisfactionRate}}</b> patient are satisfied</p>
+    
+                <br>
+    
+                <a [routerLink]="[viewDrDetailUrl, {drId: dr.drId}]">View Detail</a>
+            </div>
+        </div>
+    </div>
+</div>

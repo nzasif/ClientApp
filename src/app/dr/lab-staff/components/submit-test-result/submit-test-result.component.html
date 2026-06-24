@@ -1,0 +1,26 @@
+<div fxLayout="column" fxLayoutGap="10px" *ngIf="testName">
+    <h3>Test Results for: {{ testName }}</h3>
+    
+    <mat-form-field class="form-fields" appearance="outline">
+      <mat-label>Test Result</mat-label>
+      <input type="text" matInput [(ngModel)]="testSubmitModel.labTestResult">
+    </mat-form-field>
+    
+    <mat-form-field class="form-fields" appearance="outline" >
+      <mat-label>Fee</mat-label>
+      <input type="number" matInput [(ngModel)]="testSubmitModel.labTestFee">
+    </mat-form-field>
+    
+    <label class="form-fields attachment-field">
+      <b>Attachement</b> <br>
+      <input type="file" (change)="handleAttachmentFile($event.target.files)">
+    </label>
+    
+    <div mat-dialog-actions>
+      <button mat-button (click)="cancel()">Cancel</button>
+      <button mat-button (click)="submitLabTest()">Submit</button>
+    </div>
+  
+    <p>{{ msg }}</p>
+  </div>
+  

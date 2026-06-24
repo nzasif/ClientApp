@@ -1,0 +1,41 @@
+.top-section {
+    box-shadow: 0px 0px 4px 0px black;
+    background: #e6e7ff;
+    padding: 5px;
+    margin: 5px;
+    .action-bar {
+        background: #00a4c9;
+        color: white;
+        padding: 0 10px;
+
+        h3 {
+            margin: 0;
+        }
+
+        .action-buttons {
+            padding: 2px;
+            button {
+                padding: 5px;
+                background: #00758f;
+                color: white;
+                border: none;
+                display: inline-block;
+                margin-right: 10px;
+            }
+            
+            .remove-btn {
+                background: #d20000;
+            }
+        }
+    }
+}
+
+.profile-box {
+    background-color: whitesmoke;
+    padding: 10px;
+    margin: 5px;
+
+    h2 {
+        border-bottom: 2px solid black;
+    }
+}

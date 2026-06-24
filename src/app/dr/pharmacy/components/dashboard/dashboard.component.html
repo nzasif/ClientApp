@@ -1,0 +1,12 @@
+<section class="topbar">
+    <app-dashboard-header
+        [headerTitle]="'pharmacy'"
+        [topNavLinks]="topNavLinks"
+        [headerMenu]="headerMenu">
+    </app-dashboard-header>
+</section>
+
+<main>
+<!-- this will show dynamic widgets/components -->
+    <router-outlet></router-outlet>
+</main>

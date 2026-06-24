@@ -1,0 +1,53 @@
+<div class="outer-container">
+    <div class="container">
+        <div class="filter-control-wrapper">
+            <mat-form-field class="filter-control">
+                <mat-label>filter</mat-label>
+                <input matInput placeholder="Staff Name" type="text" #staffName
+                    (keyup)="filterStaffList(staffName.value)">
+            </mat-form-field>
+        </div>
+        <div class="table-container">
+            <table class="my-table">
+                <thead>
+                    <tr>
+                        <th colspan="3">Your staff</th>
+                        <th colspan="2" style="text-align: right;">
+                            <button mat-stroked-button>
+                                <a [routerLink]="[ staffCreateRoute ]">Add New</a>
+                            </button>
+                        </th>
+                    </tr>
+                    <tr>
+                        <th>Staff info</th>
+                        <th>contact</th>
+                        <th>Detail</th>
+                        <th>Edit</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+                <tbody *ngIf="allStaff">
+                    <tr *ngFor="let staff of allStaff">
+                        <td>
+                            <img [src]="staff.profilePicUri||null"    
+                            width="40px" height="40px" style="border-radius: 50%;">
+                            &nbsp; <b>{{staff.fullName}}</b>
+                        </td>
+                        <td>
+                            {{staff.phoneNumber}}
+                        </td>
+                        <td>
+                            <a [routerLink]="[ staffDetailRoute, {staffId: staff.staffId} ]">view</a>
+                        </td>
+                        <td>
+                            <a [routerLink]="[ staffUpdateRoute, {staffId: staff.staffId} ]">Edit</a>
+                        </td>
+                        <td>
+                            <button (click)="removeStaff(staff.staffId)">x</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

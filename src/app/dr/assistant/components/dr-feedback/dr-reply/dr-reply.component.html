@@ -1,0 +1,11 @@
+<div class="msg-preview">
+    <h4>Reply To: </h4>
+    <p> {{msgText}} </p>
+</div>
+<div [formGroup]="drReplyForm"  class="reply-form">
+    <mat-form-field>
+        <mat-label>Reply</mat-label>
+        <textarea matInput placeholder="reply" formControlName="replyText"></textarea>
+    </mat-form-field>
+    <button mat-button (click)="doReply()">Sumbit</button>
+</div>

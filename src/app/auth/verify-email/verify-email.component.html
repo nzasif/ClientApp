@@ -1,0 +1,13 @@
+<div class="container" fxLayout="row" fxLayoutAlign="center center">
+    <mat-card class="form-container"> 
+        <h2>
+            Confirm your email.... we have sent a link to your email, click on that to verify your email....
+        </h2>
+        <span> {{resendEmailStatus}} </span>
+        <h3>Not recieved email; <button mat-basic-chip (click)="resendEmail()">Resend</button></h3>
+        <br>
+        <br>
+        <h4><i>This is just in development mode...</i></h4>
+        <a [href]="confirmEmailLink">confirm</a>
+    </mat-card>
+</div>

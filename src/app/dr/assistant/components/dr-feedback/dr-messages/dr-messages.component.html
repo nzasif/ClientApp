@@ -1,0 +1,54 @@
+<div class="messages-container"
+    fxLayout="column" fxLayoutAlign="center">
+    <div
+    fxLayout="row" fxLayoutAlign="space-between">
+        <h2>FeedBack (total {{totalCount}} messages)</h2>
+        <button (click)="clearChat()">Clear Chat</button>
+    </div>
+    <div *ngIf="messages.length>0">
+        <div *ngFor="let msg of messages" class="msg-container">
+            <div class="msg-box">
+                <div fxLayout="row" fxLayoutAlign="space-between" class="msg-top">
+                    <div>
+                        <img [src]="msg.patProfilePicUri" alt="" width="40" height="40">
+                        <small>{{msg.patName}}</small>
+                    </div>
+                    <small>{{msg.messageDateTime}}</small>
+                </div>
+                <div class="msg-text-box">
+                    <p>{{msg.messageText}}</p>
+                </div>
+                <div fxLayout="row" fxLayoutAlign="space-between" class="msg-bottom">
+                    <button (click)="openReplyBox(msg.messageId, msg.messageText)">Reply</button>
+                    <button (click)="removeMessageFromChat(msg.messageId)">X</button>
+                </div>
+            </div>
+    
+            <!-- Reply -->
+            <div *ngIf="msg.drMessageReplies" class="reply-container"
+                fxLayout="column" fxLayoutAlign="end end">
+                <div *ngFor="let reply of msg.drMessageReplies" class="reply-box">
+                    <div class="reply-top" fxLayout="row" fxLayoutAlign="space-between">
+                        <span>Your Reply</span>
+                        <div>
+                            <small>{{reply.replyDate}}</small>
+                            &nbsp;&nbsp;&nbsp;
+                            <button (click)="deleteReply(reply.replyId, msg.messageId)">X</button>
+                        </div>
+                    </div>
+                    <div class="reply-text-box">
+                        <p>{{reply.replyText}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <div class="paginator"
+        fxLayout="row"
+        fxLayoutAlign="space-between">
+            <button [disabled]="offset===0" (click)="previousResults()">Prev</button>
+            <b>{{totalCount}} Messages Found</b>
+            <button [disabled]="(totalCount - offset) < 30" (click)="nextResults()">Next</button>
+        </div>
+    </div>
+</div>

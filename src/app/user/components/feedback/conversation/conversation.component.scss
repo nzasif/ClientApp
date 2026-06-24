@@ -1,0 +1,97 @@
+.outer-container {
+    background-color: rgb(245, 245, 245);
+    padding-top: 20px;
+    position: relative;
+    
+    .container {
+        width: 1000px;
+        margin: 10px auto;
+        background-color: rgb(231, 231, 231);
+        position: relative;
+        
+        .conversation-container {
+            position: relative;
+            .dr-sec {
+                background-color: #b7cbff;
+                border-bottom: 2px solid rgb(83, 83, 83);
+                padding: 5px;
+                img {
+                    width: 120px;
+                    height: 120px;
+                }
+            }
+
+            .new-msg-btn-box {
+                button {
+                    padding: 5px 40px;
+                }
+            }
+
+            .new-msg-btn-box-fixed {
+                position: fixed;
+                bottom: 2px;
+
+                button {
+                    padding: 5px 40px;
+                    opacity: 0.6;
+                }
+            }
+            .messages-container {
+                background: rgb(216, 226, 255);
+                padding: 20px;
+            
+                .msg-container {
+                    margin-left: 20px;
+                    width: 100%;
+        
+                    .msg-box {
+                        background: rgb(198, 216, 252);
+                        border: 1px blue solid;
+                        width: 60%;
+                        margin-top: 5px;
+                        
+                        .msg-top {
+                            padding: 5px;
+                            background: rgb(88, 88, 184);
+                            color: white;
+                        }
+        
+                        .msg-text-box {
+                            p {
+                                padding: 5px;
+                            }
+                        }
+            
+                        .msg-bottom {
+                            padding: 5px;
+                            background: rgb(187, 187, 255);
+        
+                        }
+                    }
+                }
+            
+                .reply-container {
+                    width: 100%;            
+                    .reply {
+                        background: rgb(153, 233, 164);
+                        margin: 5px auto;
+                        width: 60%;
+        
+                        .reply-top {
+                            background: rgb(69, 139, 60);
+                            padding: 5px;
+                            color: white;
+                        }
+            
+                        .reply-text-box {
+                            p {
+                                padding: 5px;
+                            }
+                        }
+                    }
+            
+                }
+            }
+        }
+    }
+}

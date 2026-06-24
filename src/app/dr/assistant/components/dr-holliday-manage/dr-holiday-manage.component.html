@@ -1,0 +1,23 @@
+<div class="outer-container">
+    <div class="container">
+        <h2>Dr. Holidays</h2>
+        <div>
+            <mat-form-field>
+                <mat-label>Select day</mat-label>
+                <mat-select [(ngModel)]="drHolidayModel.drHolidayName">
+                    <mat-option *ngFor="let day of daysOfWeek" [value]="day">
+                        {{day}}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+            <button (click)="addHoliday()">Add</button>
+        </div>
+        <div fxLayout="row" fxLayoutAlign="start start" *ngIf="drHolidays!==null">
+            <div *ngFor="let h of drHolidays">
+                <span>{{h.drHolidayName}}</span>&nbsp;
+                <button (click)="deleteHoliday(h.drHolidayId)">X</button>
+                &nbsp; &nbsp; &nbsp;
+            </div>
+        </div>
+    </div>
+</div>

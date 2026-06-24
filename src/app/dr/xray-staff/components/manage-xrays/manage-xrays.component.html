@@ -1,0 +1,93 @@
+<div class="outer-container">
+    <div class="container">
+        <div fxLayout="row" fxLayoutAlign="space-between start" class="search-controls-wrapper">
+            <input type="date" #dateInput (change)="date=dateInput.valueAsDate; getAllXrays()">
+            <label>Select Time</label>
+            <select [(ngModel)]="drPracTimeName" (change)="getAllXrays()">
+                <option *ngFor="let time of drAllPracTimes" [value]="time.drPracTimeName">
+                    {{time.drPracTimeName + ' ' + time.drPracStartTime + '-' + time.drPracEndTime}}
+                </option>
+            </select>
+        </div>
+        <mat-tab-group>
+            <mat-tab label="Pending Xrays">
+                <h2>Pending. Xrays</h2>
+                <div *ngIf="pendingxrays!==null"  class="xrays">
+                    <div>
+                        Filter <input type="text" #input (keyup)="filterPendingXrays(input.value)">
+                    </div>
+                    <mat-card *ngFor="let xray of pendingxrays let i=index" class="xray-continer">
+                        <mat-card-content>                    
+                            <div class="pat-info-box">
+                                <img [src]="xray.patProfilePicUri" alt="">
+                                <span>{{xray.patName}}</span>
+                                <span><b>&nbsp;&nbsp;&nbsp; s/o | c/o</b>: {{xray.guardianName}}</span>
+                            </div>
+                            <div fxLayout="row" fxLayoutAlign="space-between" class="xray-info-box">
+                                <div fxLayout="column" fxLayoutAlign="start start" fxLayoutGap="10px">
+                                    <p><span>Xray Name: </span>{{xray.xrayName}}</p>
+            
+                                    <p><span>Pat. Contact. </span> {{xray.patPhoneNumber}}</p>
+                                    
+                                    <p><span>Attachment: </span> <a [href]="xray.attachmentUri" target="blank">View</a></p>
+            
+                                    <p><span>Referred Time: </span> {{xray.xrayReferredDateTime}}</p>
+                                </div>
+            
+                                <div fxLayout="column" fxLayoutAlign="start start">
+                                    <p><span>Submitted time: </span>{{xray.xraySubmitDateTime}}</p>
+                                    <p><span>Result: </span>{{xray.xrayResult}}</p>
+                                    <p><span>Fee: </span>{{xray.xrayFee}}</p>
+                                </div>
+                            </div>
+                            <div class="action-bar" fxLayout="row" fxLayoutAlign="space-between">
+                                <button mat-stroked-button (click)="submitXrayFromPending(xray.xrayId)">
+                                    Submit
+                                </button>
+                            </div>
+                        </mat-card-content>
+                    </mat-card>
+                </div> 
+            </mat-tab>
+            <mat-tab label="Submited xrays">
+                <h2>Submitted. Xrays</h2>
+                <div *ngIf="submittedxrays!==null"  class="xrays">
+                    <div>
+                        Filter <input type="text" #input (keyup)="filterSubmittedXrays(input.value)">
+                    </div>
+                    <mat-card *ngFor="let xray of submittedxrays let i=index" class="xray-continer">
+                        <mat-card-content>                    
+                            <div class="pat-info-box">
+                                <img [src]="xray.patProfilePicUri" alt="">
+                                <span>{{xray.patName}}</span>
+                                <span><b>&nbsp;&nbsp;&nbsp; s/o | c/o</b>: {{xray.guardianName}}</span>
+                            </div>
+                            <div fxLayout="row" fxLayoutAlign="space-between" class="xray-info-box">
+                                <div fxLayout="column" fxLayoutAlign="start start" fxLayoutGap="10px">
+                                    <p><span>Test Name: </span>{{xray.xrayName}}</p>
+            
+                                    <p><span>Pat. Contact. </span> {{xray.patPhoneNumber}}</p>
+                                    
+                                    <p><span>Attachment: </span> <a [href]="xray.attachmentUri" target="blank">View</a></p>
+            
+                                    <p><span>Referred Time: </span> {{xray.xrayReferredDateTime}}</p>
+                                </div>
+            
+                                <div fxLayout="column" fxLayoutAlign="start start">
+                                    <p><span>Submitted time: </span>{{xray.xraySubmitDateTime}}</p>
+                                    <p><span>Result: </span>{{xray.xrayResult}}</p>
+                                    <p><span>Fee: </span>{{xray.xrayFee}}</p>
+                                </div>
+                            </div>
+                            <div class="action-bar" fxLayout="row" fxLayoutAlign="space-between">
+                                <button mat-stroked-button (click)="submitXrayFromSubmitted(xray.xrayId)">
+                                    Update
+                                </button>
+                            </div>
+                        </mat-card-content>
+                    </mat-card>
+                </div> 
+            </mat-tab>
+        </mat-tab-group>        
+    </div>
+</div>

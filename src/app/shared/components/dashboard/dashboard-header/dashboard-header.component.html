@@ -1,0 +1,119 @@
+<div class="container">
+    <div class="header-container">
+        <div style="position: relative;" *ngIf="!isLoggedIn">
+            <div style="position: absolute; top:2px; right: 5px">
+                <a [routerLink]="[loginRoute]">Login</a>
+                 |
+                <a [routerLink]="[signupRoute]">Signup</a>
+            </div>
+        </div>
+        <div class="header"
+        fxLayout="row"
+        fxLayoutAlign="space-between end"
+        fxLayout.lt-md="column"
+        fxLayoutAlign.lt-md="end"
+        >
+            <div class="logo"
+            fxFlex='20%'
+            fxFlex.lt-md="100%"
+            >
+                <a href="/home">
+                    <img src="../../../../../assets/img/logo.jpg">
+                    <span> {{ headerTitle }} </span>
+                </a>
+            </div>
+            <div class="header-nav-contianer"
+            fxFlex='70%'
+            fxFlex.lt-md="100%"
+            fxLayout='row'
+            fxLayoutAlign='end end'>
+                <div *ngIf="topNavLinks" class="header-nav" fxLayout='row' fxLayoutAlign='center'>
+                    <div class="nav-links" *ngFor="let navLink of topNavLinks">
+                        <ng-container *ngIf="navLink.params; else noParamLink">
+                            <a [routerLink]="[ navLink.href, navLink.params]">
+                                <img *ngIf="navLink.icon" [src]="'../../../../../assets/img/icons/'+navLink.icon"
+                                class="link-icons">
+                                {{navLink.title}}
+                            </a>
+                        </ng-container>
+                        <!-- when there is no params with link -->
+                        <ng-template #noParamLink>
+                            <a [routerLink]="[ navLink.href ]">
+                                <img *ngIf="navLink.icon" [src]="'../../../../../assets/img/icons/'+navLink.icon"
+                                class="link-icons">
+                                {{navLink.title}}
+                            </a>
+                        </ng-template>
+                    </div>
+                </div>
+                <div class="hearder-menu" *ngIf="headerMenu&&isLoggedIn&&userProfile!==null">
+                    <button mat-button [matMenuTriggerFor]="menu">
+                        <img [src]="userProfile.profilePicUri"
+                        style="width: 50px; height: 50px; border-radius: 50%;">
+                        <b>
+                            {{userProfile.fullName}}
+                        </b>
+                    </button>
+
+                    <mat-menu #menu="matMenu">
+                        <div>
+                            <button class="mat-menu-button" mat-stroked-button>
+                                <img src="../../../../../assets/img/icons/dashboard.png"
+                                class="link-icons">
+                                <a [routerLink]="[dashboardRoute]">Goto Dashboard</a>
+                            </button>
+                        </div>
+                        <div *ngIf="staffDashboardRoute!=null">
+                          <button class="mat-menu-button" mat-stroked-button>
+                            <a [routerLink]="[staffDashboardRoute]">Staff Dashboard</a>
+                          </button>
+                        </div>
+                        <div *ngFor="let menuLink of headerMenu.links;">
+                            <ng-container *ngIf="menuLink.params; else linkWithoutParam">
+                                <button class="mat-menu-button" mat-stroked-button>
+                                    <a [routerLink]="[ menuLink.href, menuLink.params ]">
+                                        <img *ngIf="menuLink.icon" [src]="'../../../../../assets/img/icons/'+menuLink.icon"
+                                        class="link-icons">
+                                        {{ menuLink.title }}
+                                    </a>
+                                </button>
+                            </ng-container>
+                            <ng-template #linkWithoutParam>
+                                <button class="mat-menu-button" mat-stroked-button>
+                                    <a [routerLink]="[ menuLink.href ]">
+                                        <img *ngIf="menuLink.icon" [src]="'../../../../../assets/img/icons/'+menuLink.icon"
+                                        class="link-icons">
+                                        {{ menuLink.title }}
+                                        </a>
+                                </button>
+                            </ng-template>
+                        </div>
+                        <div>
+                            <button class="mat-menu-button" mat-stroked-button
+                            (click)="clearLocalCache()">
+                                Clear Local Cache
+                            </button>
+                        </div>
+                        <div>
+                            <button class="mat-menu-button logout-btn" mat-stroked-button
+                            style="color: red; cursor: pointer;"
+                            (click)="logout()">
+                                Logout
+                            </button>
+                        </div>
+                    </mat-menu>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div>
+        <p *ngIf="onLineStatus"
+        style="margin-top: 2px; background: green; color: white; padding-left: 5px;">
+            <small>You are online</small>
+        </p>
+        <p *ngIf="!onLineStatus"
+        style="margin-top: 2px; background: rgb(218, 0, 0); color: white; padding-left: 5px;">
+            <small>You are offline</small>
+        </p>
+    </div>
+</div>

@@ -1,0 +1,5 @@
+<div class="profile-pic-form">
+    <h2 style="background-color: rgb(43, 43, 43); color: white; padding: 5px;">Choose Image</h2>
+    <input type="file" #img accept="image/*" (change)="handleFile($event.target.files)">
+    <button [disabled]="inProcess" mat-raised-button (click)="setProfilePic()">Upload</button>
+</div>

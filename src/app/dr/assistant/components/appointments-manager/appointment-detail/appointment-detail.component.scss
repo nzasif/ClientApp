@@ -1,0 +1,15 @@
+.outer-container {    
+    .container {
+        .img-sec {
+            margin-bottom: 10px;
+            img {
+                 width: 200px;
+                 height: 200px;
+            }
+
+            h2 {
+                text-align: center;
+            }
+        }
+    }
+}

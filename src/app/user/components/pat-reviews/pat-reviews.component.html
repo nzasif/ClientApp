@@ -1,0 +1,24 @@
+<div class="outer-container">
+    <div class="container">
+        <h3>All Reviews</h3>
+        <div *ngIf="allReviews" class="reviews">
+            <div *ngFor="let review of allReviews" class="review">
+                <div fxLayout="row" fxLayoutAlign="space-between end" class="top-sec">
+                    <div class="dr-sec">
+                        <img [src]="review.drProfilePicUrl" alt="not loaded" width="50" height="50">
+                        <b>{{review.drName}}</b>
+                    </div>
+                    <div *ngIf="review.patReview">
+                        Date: {{review.patReview.reviewDate}}
+                    </div>
+                </div>
+                <div>
+                    <app-manage-review
+                        [DrId]="review.drId"
+                        [Review]="review.patReview">
+                    </app-manage-review>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

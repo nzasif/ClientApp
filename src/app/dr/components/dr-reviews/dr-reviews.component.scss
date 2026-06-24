@@ -1,0 +1,43 @@
+.outer-container {
+    background-color: #f3f3f3;
+    .container {
+        width: 90%;
+        background-color: #fbfbfb;
+        margin: 20px auto;
+        padding: 10px;
+
+        .review-container {
+            margin: 10px;
+        
+            .review-box {
+                background: cornsilk;
+                border: 1px blue solid;
+        
+                .review-top {
+                    padding: 5px;
+                    background: rgb(202, 202, 255);
+                }
+        
+                .rating {
+                    background: rgb(243, 243, 243);
+                    border-left: 5px solid rgb(206, 0, 0);
+
+                    p {
+                        padding: 5px;
+                        margin: 0;
+                    }
+                }
+                .review-text-box {
+                    p {
+                        padding: 5px;
+                    }
+                }
+        
+                .review-bottom {
+                    padding: 5px;
+                    background: rgb(228, 228, 255);
+                }
+            }
+        }        
+    }
+}

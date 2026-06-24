@@ -1,0 +1,22 @@
+.outer-container {
+    min-height: 500px;
+    .container {
+        .form-container {
+            margin-top: 20px;
+            h2 {
+                padding: 10px;
+                background: rgb(231, 231, 231);
+            }
+    
+            .form {
+                .form-field {
+                    margin-right: 20px;
+                }
+            }
+        }
+
+        .btns-container, .form-container {
+            background: whitesmoke;
+        }
+    }
+}

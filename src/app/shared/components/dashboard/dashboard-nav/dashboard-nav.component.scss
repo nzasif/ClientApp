@@ -1,0 +1,25 @@
+.side-nav {
+    .nav-title {
+        background-color: black;
+        color: white;
+        padding: 10px;
+        width: 100%;
+    }
+
+    .panel {
+        .panel-h {
+            background-color: rgb(204, 226, 250);
+        }
+
+        a {
+            display: block;
+            box-sizing: border-box;
+            text-decoration: none;
+            width: 100%;
+            padding: 5px 10px;
+             &:hover {
+                 border-bottom: 1px red solid;
+             }
+        }
+    }
+}

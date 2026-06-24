@@ -1,0 +1,5 @@
+<h2>Choose Image</h2>
+<div>
+    <input type="file" #img accept="image/*" (change)="handleFile($event.target.files)">
+    <button mat-raised-button (click)="setProfilePic()">Upload</button>
+</div>

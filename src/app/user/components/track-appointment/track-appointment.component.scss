@@ -1,0 +1,37 @@
+.outer-container {
+    background-color: rgb(245, 245, 245);
+    padding-top: 20px;
+    position: relative;
+    
+    .container {
+        width: 1000px;
+        margin: 10px auto;
+        background-color: rgb(231, 231, 231);
+        position: relative;
+
+        .my-appoint {
+            background-color: rgb(0, 192, 0);
+            color: white !important;
+        }
+
+        .pending-appoint {
+            background: rgb(187, 0, 0);
+            color: white;
+        }
+
+        .waiting-appoint {
+            background-color: rgb(255, 217, 0);
+            color: black;
+        }
+
+        .current-appoint {
+            color: rgb(0, 0, 0);
+            background-color: white;
+        }
+
+        .done-appoint {
+            color: white;
+            background-color: rgb(0, 124, 10);
+        }
+    }
+}

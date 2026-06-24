@@ -1,0 +1,78 @@
+.outer-container {
+    background-color: rgb(236, 236, 236);
+    padding-top: 20px;
+    
+    .container {
+        max-width: 1000px;
+        margin: 10px auto;
+        
+        .appoint-box {
+            box-sizing: border-box;
+            padding: 5px 10px;
+            margin-bottom: 10px;
+            width: 100%;
+            background-color: rgb(250, 250, 250);
+
+            .dr-sec {
+                padding: 5px;
+            
+                img {
+                    width: 150px;
+                    height: 150px;
+                }   
+              
+                h2 {
+                    box-sizing: border-box;
+                    padding: 0 5px;
+                    width: 150px;
+                    margin-top: 0;
+                    border-left: solid black 2px;
+                    background-color: rgb(243, 243, 243);
+                }
+            } // dr sec
+            .appoint-detail {
+                box-sizing: border-box;
+                padding: 5px 10px;
+                border-left: 2px blue solid;
+                text-align: center;
+              
+                h2 {
+                    text-align: left;  
+                    padding: 5px;
+                }
+                p {
+                    text-align: left;
+                    padding: 2px;
+                    border-bottom: 2px solid rgb(71, 71, 71);
+    
+                    label {
+                        padding: 5px;
+                        font-weight: bold;
+                    }
+                }
+                
+                .bottom-sec {
+                    margin-top: 10px;
+                    a, button {
+                        cursor: pointer;
+                        text-decoration: none;
+                        border: none;
+                        padding: 10px 40px;
+                        color: white;
+                    }
+                    a {
+                        background-color: rgb(56, 95, 204);
+                    }
+                    
+                    button {
+                        background-color: #ca0004;
+                    }
+                } // bottom sec
+            }// appoint detail
+        } // oppoint box
+    }
+}
+
+
+
+

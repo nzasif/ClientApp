@@ -1,0 +1,58 @@
+<div class="outer-container">
+    <div class="container">
+        <h2>Update Drug</h2>
+        <div [formGroup]="drugUpdateForm" fxLayout="row" fxLayoutAlign="space-between">
+            <div fxLayout="column">
+                <mat-form-field >
+                    <mat-label>Drug Name</mat-label>
+                    <input matInput placeholder="drug name" formControlName="drugName">
+                </mat-form-field>
+    
+                <mat-form-field >
+                    <mat-label>Drug Formula</mat-label>
+                    <input matInput placeholder="drug formula" formControlName="drugFormula">
+                </mat-form-field>
+
+                <mat-form-field >
+                    <mat-label>Drug type</mat-label>
+                    <input matInput placeholder="e.g syrp, inj" formControlName="drugType">
+                </mat-form-field>
+    
+                <mat-form-field >
+                    <mat-label>Drug company</mat-label>
+                    <input matInput placeholder="company of drug" formControlName="drugCompany">
+                </mat-form-field>
+
+                <mat-form-field >
+                    <mat-label>Drug Quantity</mat-label>
+                    <input matInput placeholder="1" type="number" formControlName="drugAvailQuantity">
+                </mat-form-field>
+            </div>
+            <div fxLayout="column">
+                <mat-form-field >
+                    <mat-label>Expiry Date</mat-label>
+                    <input matInput placeholder="" type="date" formControlName="drugExpiryDate">
+                </mat-form-field>
+    
+                <mat-form-field >
+                    <mat-label>Sale price</mat-label>
+                    <input matInput placeholder="" type="number" formControlName="drugSalePrice">
+                </mat-form-field>
+    
+                <mat-form-field >
+                    <mat-label>Purchase price</mat-label>
+                    <input matInput placeholder="0" type="number" formControlName="drugPurchasePrice">
+                </mat-form-field>
+
+                <mat-form-field >
+                    <mat-label>Drug Weight</mat-label>
+                    <input matInput placeholder="0" type="text" formControlName="drugWeight">
+                </mat-form-field>
+            </div>
+        </div>
+        <div>
+            <button mat-button (click)="cancel()">Back</button>
+            <button [disabled]="inProcess" mat-button (click)="updateDrug()">Update</button>
+        </div>
+    </div>
+</div>

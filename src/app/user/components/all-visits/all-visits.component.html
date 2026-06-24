@@ -1,0 +1,50 @@
+<div class="outer-container">
+    <div class="container">
+        <div class="table-container">
+            <table class="my-table" *ngIf="allVisits">
+                <thead>
+                    <tr>
+                        <th colspan="5" style="text-align: center;">
+                            <h2>All Visited Drs</h2>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let visit of allVisits">
+                        <td>
+                            <img [src]="visit.drProfilePicUri" width="50px" height="50px">
+                            <span>Dr. {{visit.drName}}</span>
+                        </td>
+                        <td>{{visit.visitDate}}</td>
+                        <td>
+                            <a [routerLink]="[patConversationRoute, {drId: visit.drId}]">View Conversation</a>
+                        </td>
+                        <td>
+                            <a [routerLink]="[ viewReportDetailRoute, {reportId: visit.reportId} ]">View Report</a>
+                        </td>
+                        <td>
+                            <a [routerLink]="[paymentViewRoute, {paymentId: visit.paymentId}]">View Payment</a>
+                        </td>
+                        <td>
+                            <a [routerLink]="[patConversationRoute, {drId: visit.drId}]">Give Reveiw</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- <div *ngFor="let visit of allVisits">
+        <div fxLayout="row" fxLayoutAlign="space-between">
+            <div>
+                <img [src]="visit.drProfilePicUri">
+                <b>{{visit.drName}}</b>
+            </div>
+            <div>
+                {{visit.visitDate}}
+            </div>
+        </div>
+        <div>
+            <a [routerLink]="[patConversationRoute, {drId: visit.drId}]">Goto Conversation</a>
+        </div>
+    </div> -->
+</div>

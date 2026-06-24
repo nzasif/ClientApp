@@ -1,0 +1,41 @@
+.outer-container {    
+    .container {
+        h2 {
+            background: rgb(0, 120, 218);
+            color: rgb(231, 231, 231);
+            padding: 5px;
+            text-align: center;
+            margin-bottom: 2px;
+        }
+
+        .pending-appoint, .waiting-appoint, .done-appoint, .current-appoint {
+            font-weight: bolder;
+        }
+
+        .pending-appoint {
+            background-color: rgb(209, 0, 0);
+            color: rgb(214, 214, 214);
+        }
+
+        .waiting-appoint {
+            background-color: rgb(255, 230, 0);
+            color: black;
+        }
+
+        .current-appoint {
+            background-color: blue;
+            color: white;
+        }
+
+        .done-appoint {
+            background-color: green;
+            color: white;
+        }
+
+        .rejected-appoint {
+            text-decoration: line-through;
+            color: red;
+            font-weight: bolder;
+        }
+    }
+}

@@ -1,0 +1,96 @@
+<div class="outer-container">
+    <div class="container">
+        <div fxLayout="row" fxLayoutAlign="space-between start" class="search-controls-wrapper">
+            <input type="date" #dateInput (change)="date=dateInput.valueAsDate; getAllLabTests()">
+            <label>Select Time</label>
+            <select [(ngModel)]="drPracTimeName" (change)="getAllLabTests()">
+                <option *ngFor="let time of drAllPracTimes" [value]="time.drPracTimeName">
+                    {{time.drPracTimeName + ' ' + time.drPracStartTime + '-' + time.drPracEndTime}}
+                </option>
+            </select>
+        </div>
+        <mat-tab-group>
+            <mat-tab label="Pending Lab tests" matBadge="8" matBadgePosition="before" matBadgeColor="accent">
+                <div class="top-bar">
+                    <h2>Pending. Tests</h2>
+                    <p class="info">{{msg}}</p>
+                </div>
+                <div *ngIf="pendinglabTests!==null"  class="lab-tests">
+                    <div>
+                        Filter <input type="text" #input (keyup)="filterPendingLabTests(input.value)">
+                    </div>
+                    <mat-card *ngFor="let test of pendinglabTests let i=index" class="test-continer">
+                        <mat-card-content>                    
+                            <div class="pat-info-box">
+                                <img [src]="test.patProfilePicUri" alt="">
+                                <span>{{test.patName}}</span>
+                                <span><b>&nbsp;&nbsp;&nbsp; s/o | c/o</b>: {{test.guardianName}}</span>
+                            </div>
+                            <div fxLayout="row" fxLayoutAlign="space-between" class="test-info-box">
+                                <div fxLayout="column" fxLayoutAlign="start start" fxLayoutGap="10px">
+                                    <p><span>Test Name: </span>{{test.labTestName}}</p>
+            
+                                    <p><span>Pat. Contact. </span> {{test.patPhoneNumber}}</p>
+                                    
+                                    <p><span>Attachment: </span> <a [href]="test.attachmentUri" target="blank">View</a></p>
+            
+                                    <p><span>Referred Time: </span> {{test.labTestReferredDateTime}}</p>
+                                </div>
+            
+                                <div fxLayout="column" fxLayoutAlign="start start">
+                                    <p><span>Submitted time: </span>{{test.labTestSubmitDateTime}}</p>
+                                    <p><span>Result: </span>{{test.labTestResult}}</p>
+                                    <p><span>Fee: </span>{{test.labTestFee}}</p>
+                                </div>
+                            </div>
+                            <div class="action-bar" fxLayout="row" fxLayoutAlign="space-between">
+                                <button mat-stroked-button (click)="submitLabTestFromPending(test.labTestId)">
+                                    Submit
+                                </button>
+                            </div>
+                        </mat-card-content>
+                    </mat-card>
+                </div> 
+            </mat-tab>
+            <mat-tab label="Submited Lab tests">
+                <h2>Submitted. Tests</h2>
+                <div *ngIf="submittedlabTests!==null"  class="lab-tests">
+                    <div>
+                        Filter <input type="text" #input (keyup)="filterSubmittedLabTests(input.value)">
+                    </div>
+                    <mat-card *ngFor="let test of submittedlabTests let i=index" class="test-continer">
+                        <mat-card-content>                    
+                            <div class="pat-info-box">
+                                <img [src]="test.patProfilePicUri" alt="">
+                                <span>{{test.patName}}</span>
+                                <span><b>&nbsp;&nbsp;&nbsp; s/o | c/o</b>: {{test.guardianName}}</span>
+                            </div>
+                            <div fxLayout="row" fxLayoutAlign="space-between" class="test-info-box">
+                                <div fxLayout="column" fxLayoutAlign="start start" fxLayoutGap="10px">
+                                    <p><span>Test Name: </span>{{test.labTestName}}</p>
+            
+                                    <p><span>Pat. Contact. </span> {{test.patPhoneNumber}}</p>
+                                    
+                                    <p><span>Attachment: </span> <a [href]="test.attachmentUri" target="blank">View</a></p>
+            
+                                    <p><span>Referred Time: </span> {{test.labTestReferredDateTime}}</p>
+                                </div>
+            
+                                <div fxLayout="column" fxLayoutAlign="start start">
+                                    <p><span>Submitted time: </span>{{test.labTestSubmitDateTime}}</p>
+                                    <p><span>Result: </span>{{test.labTestResult}}</p>
+                                    <p><span>Fee: </span>{{test.labTestFee}}</p>
+                                </div>
+                            </div>
+                            <div class="action-bar" fxLayout="row" fxLayoutAlign="space-between">
+                                <button mat-stroked-button (click)="submitLabTestFromSubmitted(test.labTestId)">
+                                    Update
+                                </button>
+                            </div>
+                        </mat-card-content>
+                    </mat-card>
+                </div> 
+            </mat-tab>
+        </mat-tab-group>        
+    </div>
+</div>

@@ -1,0 +1,38 @@
+<div class="outer-container">
+    <div
+    class="container"
+    fxLayout="row" 
+    fxLayoutAlign="center center">
+    <div>
+        <div *ngIf="drDetail!=undefined" class="form-container">
+            <h2>Make appointment with <b>Dr. {{drDetail.drName}}</b></h2>
+            <div [formGroup]="appointCreateForm" class="form" fxLayout="row">
+                <mat-form-field class="form-field" fxFlex="48%">
+                    <mat-label>Appointment Date</mat-label>
+                    <input matInput [matDatepicker]="picker" formControlName="appointDate">
+                    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+                </mat-form-field>
+                <mat-form-field fxFlex="48%">
+                    <mat-label>Select time</mat-label>
+                    <mat-select (selectionChange)="selectionChange()" formControlName="drPracTimeName">
+                        <mat-option selected="true">Select Time</mat-option>
+                        <mat-option *ngFor="let pt of drDetail.drPracTimes" [value]="pt.drPracTimeName">
+                            {{pt.drPracTimeName}} --- 
+                            <small>{{pt.drPracStartTime + '-' + pt.drPracEndTime}}</small>
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+            
+        </div>
+        <div class="btns-container" fxLayout="row" fxLayoutAlign="space-between">
+            <button mat-raised-button style="background-color: green; color: white;"
+             [disabled]="inProcess" mat-mat-button (click)="makeAppointment()">Confirm</button>
+            <button mat-stroked-button>
+                <a [routerLink]="[viewAppointmentsRoute]">View Your Appointments</a>
+            </button>
+        </div>
+    </div>
+</div>
+</div>

@@ -1,0 +1,59 @@
+.outer-container {
+    background-color: rgb(245, 245, 245);
+    padding-top: 20px;
+    position: relative;
+    
+    .container {
+        max-width: 900px;
+        margin: 10px auto;
+        padding: 10px;
+        background-color: rgb(231, 231, 231);
+        position: relative;
+                
+        h2 {
+            margin: 10px 20px;
+        }
+        .xrays {
+            padding: 10px;
+
+            .xray-continer {
+                margin: 10px;
+                
+                .pat-info-box {
+                    border-bottom: 2px solid green;
+                    width: 100%;
+                    img {
+                        width: 60px;
+                        height: 60px;
+                    }
+            
+                    span {
+                        display: inline-block;
+                        padding: 10px;
+                        font-size: 20px;
+                    }
+                }
+                .xray-info-box {
+                    padding: 10px;
+                    max-width: 600px;
+
+                    p {
+                        span {
+                            font-weight: bold;    
+                        }
+                    }
+                }
+
+                .action-bar {
+                    border-top: 2px solid green;
+                    padding-top: 5px;
+
+                    button {
+                        background: lightgreen;
+                    }
+                }
+            }
+
+        }
+    }
+}

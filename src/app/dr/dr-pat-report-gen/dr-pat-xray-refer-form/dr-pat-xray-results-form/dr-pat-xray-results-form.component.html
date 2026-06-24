@@ -1,0 +1,32 @@
+<div fxLayout="column" fxLayoutGap="10px" *ngIf="xrayView">
+    <h3>Xray Results for: {{ xrayView.xrayName }}</h3>  
+    <!-- <mat-form-field class="form-fields">
+            <mat-label>xray Result</mat-label>
+            <input type="text" matInput formControlName="xrayResult" [matAutocomplete]="xrayResultAutocomplete">
+            <mat-autocomplete #xrayResultAutocomplete="matAutocomplete">
+              <mat-option *ngFor="let xrayResult of filteredXrayResults | async" [value]="xrayResult">
+                {{ xrayResult }}
+              </mat-option>
+            </mat-autocomplete>
+        </mat-form-field> -->
+      <mat-form-field class="form-fields">
+        <mat-label>Xray Result</mat-label>
+        <textarea type="text" matInput [(ngModel)]="xraySubmitModel.xrayResult">
+        </textarea>
+      </mat-form-field>
+
+      <mat-form-field class="form-fields">
+        <mat-label>Fee</mat-label>
+        <input type="number" matInput [(ngModel)]="xraySubmitModel.xrayFee">
+      </mat-form-field>
+
+      <label class="form-fields attachment-field">
+        <b>Attachement</b> <br>
+        <input type="file" (change)="handleAttachmentFile($event.target.files)">
+      </label>
+        
+      <div mat-dialog-actions>
+          <button mat-button (click)="cancel()">Cancel</button>
+          <button [disabled]="inProcess" mat-button (click)="submitXray()">Submit</button>
+      </div>
+</div>

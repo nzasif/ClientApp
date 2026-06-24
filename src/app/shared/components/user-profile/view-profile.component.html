@@ -1,0 +1,66 @@
+<div class="container" *ngIf="profile!=null">
+    <div class="top-section"
+    fxLayout="column"
+    fxLayoutAlign.lt-md="center center">
+        <img [src]=
+        "profile.profilePicUri!=null ? profile.profilePicUri : '../../../../assets/img/icons/avatar.png'"
+        width="150px" height="150px">
+        <div class="action-bar"
+        fxLayout="row"
+        fxLayoutAlign="space-between start start"
+        fxLayout.lt-md="column"
+        fxLayoutGap.lt-md="15px"
+        fxLayoutAlign.lt-md="center center"
+        >
+            <h3>{{profile.fullName}}</h3>
+            <div class="action-buttons">
+                <button *ngIf="!isEdit" (click)="isEdit=true">Edit Profile</button>
+                <button *ngIf="isEdit" (click)="isEdit=false;">Done</button>
+                <button *ngIf="!isEdit" (click)="removeAccount()" class="remove-btn">Remove Account</button>
+            </div>
+        </div>
+    </div>
+    <div [hidden]="isEdit" class="profile-box">
+        <h2>Profile</h2>
+        <table class="my-ver-table">
+            <tbody>
+                <tr>
+                    <th>User Name</th>
+                    <td>{{profile.userName}}</td>
+                </tr>
+                <tr>
+                    <th>Full Name</th>
+                    <td>{{profile.fullName}}</td>
+                </tr>
+                <tr>
+                    <th>Email</th>
+                    <td>{{profile.email}}</td>
+                </tr>
+                <tr>
+                    <th>Phone Number</th>
+                    <td>{{profile.phoneNumber}}</td>
+                </tr>
+                <tr>
+                    <th>Address</th>
+                    <td>{{profile.street + ', ' + profile.city + ', ' + profile.province}}</td>
+                </tr>
+                <tr>
+                    <th>DOB.</th>
+                    <td>{{profile.dob.split('T')[0]}}</td>
+                </tr>
+                <tr>
+                    <th>Gender</th>
+                    <td>{{profile.gender}}</td>
+                </tr>
+                <tr>
+                    <th><u>Last update:</u></th>
+                    <td>{{profile.updateDate}}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div [hidden]="!isEdit">
+        <app-manage-profile [profile]="profile" (updateCompleted)="isEdit=false"></app-manage-profile>
+    </div>
+</div>

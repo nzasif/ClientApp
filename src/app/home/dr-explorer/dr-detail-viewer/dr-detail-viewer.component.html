@@ -1,0 +1,148 @@
+<div class="outer-container">
+    <div class="container" *ngIf="drDetail!=null">
+        <!-- <div class="img-sec" >
+            <div>
+                <img [src]="drDetail.drProfilePicUri" alt="">
+            </div>
+            <h2>{{drDetail.drName || null }}</h2>
+        </div> -->
+        <mat-card class="dr-profile">
+            <div
+            fxLayout="row"
+            fxLayoutAlign="space-between"
+            fxLayout.lt-md="column"
+            fxLayoutAlign.lt-md="center center"
+            >
+                <div class="img-sec"
+                fxFlex="60%"
+                fxFlex.lt-md="100%"
+                fxLayout="column">
+                    <img [src]="drDetail.drProfilePicUri" alt="">
+                    <h2>Dr. {{drDetail.drName}}</h2>
+                </div>
+                <div class="dr-detail"
+                fxFlex="55%"
+                fxFlex.lt-md="100%"
+                >
+                    <table class="my-ver-table" style="width: 100%">
+                        <tbody>
+                            <tr>
+                                <th colspan="2"><h2 style="text-align: center;">Dr. Profile</h2></th>
+                            </tr>
+                            <tr>
+                                <th>Specialty</th>
+                                <td>{{drDetail.drSpecialty}}</td>
+                            </tr>
+                            <tr>
+                                <th>Qualification</th>
+                                <td>{{drDetail.drQualification}}</td>
+                            </tr>
+                            <tr>
+                                <th>Experience</th>
+                                <td>{{drDetail.drExperience}}</td>
+                            </tr>
+                            <tr>
+                                <th>Clinic Location</th>
+                                <td>{{drDetail.drAddress}}</td>
+                            </tr>
+                            <tr>
+                                <th>Contact</th>
+                                <td>{{drDetail.drPhoneNumber}}</td>
+                            </tr>
+                            <tr>
+                                <th>Fee</th>
+                                <td>{{drDetail.drFee}}</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" style="text-align: center;">
+                                    <a [routerLink]="[ makeAppointUrl, {drId: drDetail.drId} ]">Make Appointment</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </mat-card>
+        <div class="dr-details"
+        fxLayout="row"
+        fxLayoutAlign="space-between"
+        fxLayout.lt-md="column"
+        fxLayoutAlign.lt-md="center"
+        >
+            <div class="detail-sec"
+            fxFlex="30%"
+            fxFlex.lt-md="100%"
+            >
+                <h3>Dr. Practice Times</h3>
+                <ul>
+                    <li *ngFor="let pt of drDetail.drPracTimes">
+                        {{pt.drPracTimeName || null }}: ( {{pt.drPracStartTime || null }} - {{pt.drPracEndTime || null }})
+                    </li>
+                </ul>
+            </div>
+            <div class="detail-sec"
+            fxFlex="30%"
+            fxFlex.lt-md="100%"
+            >
+                <h3>Dr. Holidays</h3>
+                <ul *ngIf="drDetail.drHolidays">
+                    <li *ngFor="let hName of drDetail.drHolidays">
+                        {{ hName }}
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div style="padding: 10px; margin: 10px 0; background: rgb(252, 252, 252)">
+            <h3>Doctor Voice</h3>
+            <p> {{drDetail.drDescription}} </p>
+        </div>
+        <hr>
+        <div class="pat-reviews">
+            <h3>Patients Reveiws</h3>
+            <div class="pat-review">
+                <div class="review-header" fxLayout="row" fxLayoutAlign="space-between">
+                    <p><b>Shahid</b> from Bannu</p>
+                    <p>01/10/2020</p>
+                </div>
+                <p class="review-text">
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Consectetur recusandae minima voluptate, quos minus quia,
+                    consequuntur harum vitae tempore et similique corporis tempora reiciendis.
+                    Perspiciatis cum dolor voluptatum voluptates maxime?
+                </p>
+            </div>
+            <div class="pat-review">
+                <div class="review-header" fxLayout="row" fxLayoutAlign="space-between">
+                    <p>Amjad from bannu Kohat</p>
+                    <p>09/05/2020</p>
+                </div>
+                <p class="review-text">
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    consequuntur harum vitae tempore et similique corporis tempora reiciendis.
+                    Perspiciatis cum dolor voluptatum voluptates maxime?
+                </p>
+            </div>
+            <div class="pat-review">
+                <div class="review-header" fxLayout="row" fxLayoutAlign="space-between">
+                    <p>Aslam from Peshawar</p>
+                    <p>07/10/2012</p>
+                </div>
+                <p class="review-text">
+                    Consectetur recusandae minima voluptate, quos minus quia,
+                    consequuntur harum vitae tempore et similique corporis tempora reiciendis.
+                    Perspiciatis cum dolor voluptatum voluptates maxime?
+                </p>
+            </div>
+            <div class="pat-review" *ngFor="let r of drDetail.drReviews">
+                <div class="review-header" fxLayout="row" fxLayoutAlign="space-between">
+                    <p><b>{{r.patName || null }}</b> from {{r.patAddress || null }}</p>
+                    <p>{{r.reviewDate || null }}</p>
+                </div>
+                <span>Rating: {{r.rating}}</span>
+                <p class="review-text">
+                    {{r.reviewText || null }}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

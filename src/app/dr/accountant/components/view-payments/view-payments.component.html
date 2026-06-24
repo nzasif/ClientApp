@@ -1,0 +1,54 @@
+<div class="outer-container">
+    <div class="container">
+        <div fxLayout="row" fxLayoutAlign="space-between start" class="search-controls-wrapper">
+            <input [disabled]="inProcess" type="date" #dateInput (change)="date=dateInput.valueAsDate; getAllPayments()">
+            <label>Select Time</label>
+            <select [disabled]="inProcess" [(ngModel)]="drPracTimeName" (change)="getAllPayments()">
+                <option *ngFor="let time of drAllPracTimes" [value]="time.drPracTimeName">
+                    {{time.drPracTimeName + ' ' + time.drPracStartTime + '-' + time.drPracEndTime}}
+                </option>
+            </select>
+        </div>
+        <h2>Payments</h2>
+        <div *ngIf="payments!==null"  class="payments">
+            <div>
+                Filter <input type="text" #input (keyup)="filterPayments(input.value)">
+            </div>
+            <mat-card *ngFor="let p of payments let i=index" class="payment-continer">
+                <mat-card-content>                    
+                    <div class="pat-info-box">
+                        <img [src]="p.profilePicUri || '../../../../../assets/img/icons/avatar.png'" alt="">
+                        <span>{{p.patName}}</span>
+                        <span><b>&nbsp;&nbsp;&nbsp; s/o | c/o</b>: {{p.guardianName}}</span>
+                        <span><b>&nbsp;&nbsp;&nbsp; Phone</b>: {{p.phoneNubmer}}</span>
+                    </div>
+                    <div fxLayout="row" fxLayoutAlign="space-between" class="payment-info-box">
+                        <div fxLayout="column" fxLayoutAlign="start start" fxLayoutGap="10px">
+                            <p><span>Dr. Fee: </span>{{p.drFee}}</p>
+        
+                            <p><span>Drugs Fee </span> {{p.drugsPrice}}</p>
+                            
+                            <p><span>Lab Fee: </span> {{p.labFee}}</p>
+        
+                            <p><span>Total Ammount: </span> <em>{{p.totalAmount}}</em></p>
+                        </div>
+                    </div>
+                    <div class="action-bar" fxLayout="row" fxLayoutAlign="space-between">
+                        <button mat-stroked-button (click)="toggleConfirmPayment(p.paymentId)">
+                            {{p.paid ? 'cancel': 'confirm'}}
+                        </button>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span>{{p.paid ? 'payment is confirmed': ''}}</span>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+        </div> 
+        <ng-container *ngIf="inProcess; else elseTemplate">
+            <app-loading></app-loading>
+        </ng-container>
+        <ng-template #elseTemplate>
+            <div *ngIf="payments==null">
+                <app-empty-result></app-empty-result>
+            </div>
+        </ng-template>
+    </div>
+</div>

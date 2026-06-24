@@ -1,0 +1,13 @@
+.outer-container {
+    background-color: rgb(245, 245, 245);
+    padding-top: 20px;
+    position: relative;
+    
+    .container {
+        max-width: 700px;
+        margin: 10px auto;
+        padding: 20px;
+        background-color: rgb(231, 231, 231);
+        position: relative;
+    }
+}

@@ -1,0 +1,172 @@
+<div class="progress-container">
+    <header fxLayout="row" fxLayoutAlign="space-between">
+        <h2>Monthly Progress</h2>
+        <a [routerLink]="[yearlyProgressRoute]">View Yearly Progress</a>
+    </header>
+    <div class="progress-search-box" fxLayout="row" fxLayoutGap="20px">
+        <div>
+            Year: 
+            <select [disabled]="inProcess" [(ngModel)]="progressYear" (change)="getMonthlyProgress()">
+                <option *ngFor="let y of yearArray" [value]="y">
+                    {{y}}
+                </option>
+            </select>
+        </div>
+        <div>
+            Month: 
+            <select [disabled]="inProcess" [(ngModel)]="progressMonth" (change)="getMonthlyProgress()">
+                <option *ngFor="let m of monthsArray" [value]="m">
+                    {{m}}
+                </option>
+            </select>
+        </div>
+    </div>
+    <!-- <div>
+        <h2>Monthly Progress</h2>
+        <br>
+        <div *ngIf="monthlyProgress">
+            <table class="my-table progress-table">
+                <thead>
+                    <tr>
+                        <th colspan="32">Progress in month => {{monthlyProgress.month}}</th>
+                    </tr>
+                    <tr>
+                        <th>Days</th>
+                        <th *ngFor="let d of daysInMonthArray">
+                            {{d}}
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Daily Appointments</td>
+                        <td *ngFor="let dailyAppoints of monthlyProgress.totalAppointments">
+                            {{dailyAppoints.sum}}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Daily Visits</td>
+                        <td *ngFor="let dailyVisits of monthlyProgress.totalVisits">
+                            {{dailyVisits.sum}}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Daily DrFee profit</td>
+                        <td *ngFor="let dailyDrFee of monthlyProgress.totalDrFee">
+                            {{dailyDrFee.sum}}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Daily Drugs profit</td>
+                        <td *ngFor="let dailyDrugsProfit of monthlyProgress.totalDrugsProfit">
+                            {{dailyDrugsProfit.sum}}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Daily LabFee</td>
+                        <td *ngFor="let dailyLabFee of monthlyProgress.totalLabFee">
+                            {{dailyLabFee.sum}}
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div> -->
+    
+    <div *ngIf="appointMonthlyData" class="chart-container">
+        <ngx-charts-bar-vertical
+        [view]="[1100,500]"
+        [results]="appointMonthlyData"
+        [xAxisLabel]="'days of month'"
+        [yAxisLabel]="'Appointments'"
+        [legendTitle]="'Appointments'"
+        [legend]="true"
+        [showXAxisLabel]="true"
+        [showYAxisLabel]="true"
+        [xAxis]="true"
+        [yAxis]="true"
+        [gradient]="false">
+        </ngx-charts-bar-vertical>
+    </div>
+     
+    <div *ngIf="visitsMonthlyData" class="chart-container">
+        <ngx-charts-bar-vertical
+        [view]="[1100,500]"
+        [results]="visitsMonthlyData"
+        [xAxisLabel]="'days of month'"
+        [yAxisLabel]="'Total Visits'"
+        [legendTitle]="'Visits'"
+        [legend]="true"
+        [showXAxisLabel]="true"
+        [showYAxisLabel]="true"
+        [xAxis]="true"
+        [yAxis]="true"
+        [gradient]="true">
+        </ngx-charts-bar-vertical>
+    </div>
+    
+    <div *ngIf="drFeeMonthlyData" class="chart-container">
+        <ngx-charts-bar-vertical
+        [view]="[1100,500]"
+        [results]="drFeeMonthlyData"
+        [xAxisLabel]="'days of month'"
+        [yAxisLabel]="'Fee'"
+        [legendTitle]="'Dr. Fee Profit'"
+        [legend]="true"
+        [showXAxisLabel]="true"
+        [showYAxisLabel]="true"
+        [xAxis]="true"
+        [yAxis]="true"
+        [gradient]="true">
+        </ngx-charts-bar-vertical>
+    </div>
+    
+    <div *ngIf="drugProfitMonthlyData" class="chart-container">
+        <ngx-charts-bar-vertical
+        [view]="[1100,500]"
+        [results]="drugProfitMonthlyData"
+        [xAxisLabel]="'days of month'"
+        [yAxisLabel]="'Profit'"
+        [legendTitle]="'Drugs Profit'"
+        [legend]="true"
+        [showXAxisLabel]="true"
+        [showYAxisLabel]="true"
+        [xAxis]="true"
+        [yAxis]="true"
+        [gradient]="true">
+        </ngx-charts-bar-vertical>
+    </div>
+    
+    <div *ngIf="labFeeMonthlyData" class="chart-container">
+        <ngx-charts-bar-vertical
+        [view]="[1100,500]"
+        [results]="labFeeMonthlyData"
+        [xAxisLabel]="'days of month'"
+        [yAxisLabel]="'Total Fee collected'"
+        [legendTitle]="'Lab Fees'"
+        [legend]="true"
+        [showXAxisLabel]="true"
+        [showYAxisLabel]="true"
+        [xAxis]="true"
+        [yAxis]="true"
+        [gradient]="true">
+        </ngx-charts-bar-vertical>
+    </div>
+    
+    <div *ngIf="xrayFeeMonthlyData" class="chart-container">
+        <ngx-charts-bar-vertical
+        [view]="[1100,500]"
+        [results]="xrayFeeMonthlyData"
+        [xAxisLabel]="'days of month'"
+        [yAxisLabel]="'Total Fee collected'"
+        [legendTitle]="'Xray Fees'"
+        [legend]="true"
+        [showXAxisLabel]="true"
+        [showYAxisLabel]="true"
+        [xAxis]="true"
+        [yAxis]="true"
+        [gradient]="true">
+        </ngx-charts-bar-vertical>
+    </div>
+    
+</div>

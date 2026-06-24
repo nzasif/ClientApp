@@ -1,0 +1,25 @@
+<main>
+    <div 
+    fxLayout="row"
+    fxLayoutAlign="space-between"
+    fxLayoutGap="15px"
+    class="card-container"
+    *ngIf="todayTotalAppoints!==null">
+        <div class="card" fxFlex="20%" *ngFor="let ap of todayTotalAppoints">
+            <h4> {{ap.drPracTimeName}} Time Total Appoints => {{ap.totalAppoints}}</h4>
+        </div>
+    </div>
+    
+    <div fxLayout="column" fxLayoutGap=20px>    
+        <router-outlet></router-outlet>
+    </div>
+</main>
+
+<ngx-spinner
+bdColor = "rgba(0, 0, 0, 0.8)" 
+size = "large"
+color = "#fff"
+type = "line-spin-fade-rotating"
+[fullScreen] = "false">
+<p style="color: white" > Loading... </p>
+</ngx-spinner>

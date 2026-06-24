@@ -1,0 +1,41 @@
+.staff-list-section {
+    border-right: 2px solid rgb(207, 232, 255);
+    background-color: #f1f1f1;
+}
+
+.filter-control-wrapper {
+    background-color: #dadada;
+    padding-top: 10px;
+    width: 100%;
+    
+    .filter-control {
+        font-size: 18px;
+    }
+}
+
+h2 {
+    background: rgb(0, 120, 218);
+    color: rgb(231, 231, 231);
+    padding: 5px;
+    text-align: center;
+    margin-bottom: 2px;
+}
+
+.list {
+    max-height: 500px;
+    overflow: auto;
+
+    .list-item {
+        border-bottom: 2px solid rgb(0, 0, 155);
+
+        &:hover {
+            background: rgb(255, 255, 255);
+            border-bottom: 2px solid rgb(255, 8, 0);
+        }
+    }
+
+    .selectedItem {
+        background: rgb(255, 255, 255);
+        border-bottom: 2px solid rgb(255, 8, 0);
+    }
+}

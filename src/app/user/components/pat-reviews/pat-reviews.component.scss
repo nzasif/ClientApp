@@ -1,0 +1,35 @@
+.outer-container {
+    background-color: rgb(245, 245, 245);
+    padding-top: 20px;
+    position: relative;
+    
+    .container {
+        width: 1000px;
+        margin: 10px auto;
+        background-color: rgb(231, 231, 231);
+        position: relative;
+
+        h3 {
+            padding: 10px;
+            margin-bottom: 0;
+            text-align: center;
+            background: lightsteelblue;
+        }
+
+        .reviews {
+            .review {
+                background-color: rgb(240, 240, 240);
+                padding: 10px;
+                margin-bottom: 10px;
+                margin-top: 10px;
+
+                .top-sec {
+                    padding: 5px;
+                    border-bottom: 2px solid black;
+                }
+                .dr-sec {
+                }
+            }
+        }
+    }
+}

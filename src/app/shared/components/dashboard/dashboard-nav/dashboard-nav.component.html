@@ -1,0 +1,23 @@
+<div class="side-nav">
+    <mat-card class="nav-title">Control Panel</mat-card>
+    
+    <div *ngFor="let nav of sideNavLinks">
+        <mat-expansion-panel class="panel">
+            <mat-expansion-panel-header class="panel-h">
+                <img *ngIf="nav.icon" [src]="'../../../../../assets/img/icons/'+nav.icon"
+                class="link-icons">
+                <span>
+                    {{ nav.title }}
+                </span>
+            </mat-expansion-panel-header>
+
+            <div *ngFor="let link of nav.links">
+                <a [routerLink]="[ link.href ]">
+                    <img *ngIf="nav.icon" [src]="'../../../../../assets/img/icons/'+link.icon"
+                    class="link-icons">
+                    {{link.title}}
+                </a>
+            </div>
+        </mat-expansion-panel>
+    </div>
+</div>

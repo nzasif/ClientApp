@@ -1,0 +1,41 @@
+<section class="topbar">
+    <app-dashboard-header [headerTitle] = "headerTitle">
+    </app-dashboard-header>
+</section>
+
+<div fxLayout="row wrap" fxLayoutAlign="space-around" class="main">
+    <div *ngIf="assistantRoute">
+        <img src="../../../../../assets/img/assistant.png" alt="" class="center-img">
+        <h2>Assistant</h2>
+        <br>
+        <a [routerLink]="[ assistantRoute ]">Assistant Dashboard</a>
+    </div>
+
+    <div *ngIf="xrayRoute">
+        <img src="../../../../../assets/img/icons/xray.png" alt="" class="center-img">
+        <h2>Xray Lab</h2>
+        <br>
+        <a [routerLink]="[ xrayRoute ]">Xray Lab Dashboard</a>
+    </div>
+
+    <div *ngIf="labRoute">
+        <img src="../../../../../assets/img/icons/lab.png" alt="" class="center-img">
+        <h2>Medical Lab</h2>
+        <br>
+        <a [routerLink]="[ labRoute ]">Medical Lab Dashboard</a>
+    </div>
+
+    <div *ngIf="pharmacyRoute">
+        <img src="../../../../../assets/img/icons/pharmacy.png" alt="" class="center-img">
+        <h2>Pharmacy</h2>
+        <br>
+        <a [routerLink]="[ pharmacyRoute ]">Pharmacy Dashboard</a>
+    </div>
+
+    <div *ngIf="accountantRoute">
+        <img src="../../../../../assets/img/icons/accountant.png" alt="" class="center-img">
+        <h2>Accountant</h2>
+        <br>
+        <a [routerLink]="[ accountantRoute ]">Accountant Dashboard</a>
+    </div>
+</div>

@@ -1,0 +1,25 @@
+<h2>All Reports</h2>
+<table>
+    <thead>
+        <tr>
+            <td>dr. info</td>
+            <td>report date</td>
+            <td>View Detail</td>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let report of allPatReports">
+            <td>
+                <img [src]="report.drProfilePicUri" alt="">
+                <br>
+                <h3>{{report.drName}} {{report.drSpecialty}} specialist</h3>
+            </td>
+            <td>
+                {{report.reportDate}}
+            </td>
+            <td>
+                <a [routerLink]="[ viewReportDetailRoute, {reportId: report.reportId} ]">View Detail</a>
+            </td>
+        </tr>
+    </tbody>
+</table>

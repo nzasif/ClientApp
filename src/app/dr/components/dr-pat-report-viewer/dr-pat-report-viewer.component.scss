@@ -1,0 +1,104 @@
+.outer-container {
+    background-color: #f3f3f3;
+    .container {
+        max-width: 900px;
+        background-color: #fbfbfb;
+        margin: 20px auto;
+        padding: 10px;
+        overflow: auto;
+
+        .report {
+            .dr-section {
+                border-bottom: 1px solid;
+                padding: 5px;
+                .dr-title {
+                    img {
+                        width: 120px;
+                        height: 120px;
+                        margin-right: 5px;
+                    }
+                    div {
+                        h2 {
+    
+                        }
+                        p {
+    
+                        }
+                    }
+                }
+                .dr-detail {
+    
+                }
+            } // dr sec ends
+    
+            .pat-section {
+                border-bottom: 1px solid;
+                padding: 5px;
+                p {
+                    margin: 0;
+                    text-align: right;
+                }
+            } // pat sec
+            .main-section {
+                .left-section {
+                    border-right: 1px solid;
+                    .symptoms {
+                        h2 {
+                            border-bottom: 1px solid;
+                        }
+                        p {
+    
+                        }
+                    }
+                    .diagnosis {
+                        h2 {
+                            border-bottom: 1px solid;
+                        }
+                        p {
+    
+                        }
+                    }
+                }
+    
+                .middle-section {
+                    .lab {
+                        h2 {
+    
+                        }
+                        table {
+    
+                        }
+                    }
+    
+                    .xray {
+                        h2 {
+    
+                        }
+                        table {
+                            
+                        }
+                    }
+    
+                    .drugs {
+                        h2 {
+    
+                        }
+                        table {
+                            
+                        }
+                    }
+                }
+            }
+
+            .bottom-section {
+                p {
+
+                }
+
+                .action-buttons {
+
+                }
+            }
+        }
+    }
+}

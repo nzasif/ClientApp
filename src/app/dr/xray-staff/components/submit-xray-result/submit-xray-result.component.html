@@ -1,0 +1,21 @@
+<h2>Submit Result for: {{xrayName}}</h2>
+<div>
+    <p>{{msg}}</p>
+    <mat-form-field>
+        <mat-label>Xray Result</mat-label>
+        <textarea matInput [(ngModel)]="xraySubmitModel.xrayResult"
+            cols="40" rows="5" placeholder="xray result">
+        </textarea>
+    </mat-form-field>
+    <br>
+    <mat-form-field>
+        <mat-label>Xray Fee</mat-label>
+        <input type="number" matInput [(ngModel)]="xraySubmitModel.xrayFee"
+            placeholder="xray fee">
+    </mat-form-field>
+    <div>
+        <label>Attachment file</label>
+        <input type="file" (change)="handleAttachmentFile($event.target.files)">
+    </div>
+    <button (click)="submitXray()">Submit</button>
+</div>

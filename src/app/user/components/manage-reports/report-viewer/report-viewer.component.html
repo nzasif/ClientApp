@@ -1,0 +1,112 @@
+<div class="outer-container">
+    <div *ngIf="report" class="container">
+        <div class="report">
+            <div class="dr-section"
+            fxLayout="row" fxLayoutAlign="space-between start">
+                <div fxLayout="row" fxLayoutAlign="space-between end" class="dr-title">
+                    <img [src]="report.drProfilePicUri">
+                    <div>
+                        <h2>Dr. {{report.drFullName}}</h2>
+                        <p>{{report.drSpecialty}}</p>
+                    </div>
+                </div>
+                <div class="dr-detail">
+                    <p>{{report.drQualification}}</p>
+                    <address><b>Address: </b> {{report.drAddress}}</address>
+                </div>
+            </div>
+            <div class="pat-section">
+                <p>
+                    <b>Pat. Name:</b> {{report.patName}} &nbsp;&nbsp;<b>Sex:</b> {{report.patGender}} &nbsp;&nbsp;<b>date:</b> {{report.reportDate}}
+                </p>
+            </div>
+            <div class="main-section"
+                fxLayout="row" fxLayoutGap="5px">
+                <div class="left-section" fxFlex="20%">
+                    <div class="symptoms">
+                        <h2>Symptoms</h2>
+                        <p> {{report.symptoms}} </p>
+                    </div>
+                    <div class="diagnosis">
+                        <h2>Diagnosis</h2>
+                        <p> {{report.diagnosis}} </p>
+                    </div>
+                </div>
+                <div class="middle-section" fxFlex="80%">
+                    <div class="lab" *ngIf="report.patLabTests">
+                        <h2>Lab Tests</h2>
+                        <table class="my-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Result</th>
+                                    <th>Attachment</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let labTest of report.patLabTests">
+                                    <td> {{labTest.labTestName}} </td>
+                                    <td> {{labTest.labTestResult}} </td>
+                                    <td> <a [href]="labTest.attachmentUri"></a> </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="xray" *ngIf="report.patXrays">
+                        <h2>Xrays</h2>
+                        <table class="my-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Result</th>
+                                    <th>Type</th>
+                                    <th>Attachment</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let xray of report.patXrays">
+                                    <td> {{xray.xrayName}} </td>
+                                    <td> {{xray.xrayResult}} </td>
+                                    <td> {{xray.xrayType}} </td>
+                                    <td> <a [href]="xray.attachmentUri"></a> </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="drugs" *ngIf="report.patDrugs">
+                        <h2>Drugs</h2>
+                        <table class="my-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Timing</th>
+                                    <th>Dosage</th>
+                                    <th>Quantity</th>
+                                    <th>Instruction</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let drug of report.patDrugs">
+                                    <td> {{drug.drugName}} </td>
+                                    <td> {{drug.patDrugTime}} </td>
+                                    <td> {{drug.patDrugDosage}} </td>
+                                    <td> {{drug.drugGivenQuantity}} </td>
+                                    <td> {{drug.patDrugInstruction}} </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <hr>
+                <p>{{report.remarks}}</p>
+                <hr>
+            </div>
+        </div>
+        <div class="bottom-section" fxLayout="row" fxLayoutAlign="end end" fxLayoutGap="20px">
+            <!-- <button mat-stroked-button>Print</button> -->
+            <button [disabled]="inProcess" mat-stroked-button (click)="toggleVisibility(report.reportId)">{{ (report.isVisible) ? 'Make Private' : 'Make Public' }}</button>
+        </div>
+    </div>
+</div>

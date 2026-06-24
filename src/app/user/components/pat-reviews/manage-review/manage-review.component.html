@@ -1,0 +1,24 @@
+<div [formGroup]="reviewForm">
+    <div>
+      <mat-label>Rating</mat-label>
+      <mat-radio-group formControlName="rating">
+          <mat-radio-button [value]="0">
+              Not Satified
+          </mat-radio-button>
+          <mat-radio-button [value]="3">
+              Satified
+          </mat-radio-button>
+          <mat-radio-button [value]="5">
+              Very Satified
+          </mat-radio-button>
+      </mat-radio-group>
+    </div>
+    <div>
+      <mat-form-field>
+        <textarea matInput rows="4"
+              formControlName="reviewText"></textarea>
+        </mat-form-field>
+    </div>
+    <br>
+    <button [disabled]="inProcess" (click)="submitReview()">Submit</button>
+</div>

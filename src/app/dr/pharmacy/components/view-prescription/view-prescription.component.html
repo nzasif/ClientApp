@@ -1,0 +1,78 @@
+<div class="outer-container">
+    <div class="container">
+        <u>Search Prescriptions by date and time</u>
+        <div fxLayout="row" 
+        fxLayoutAlign="space-between start"
+        fxLayout.lt-md="column"
+        fxLayoutGap.lt-md="5px"
+        class="search-controls-wrapper">
+            <input type="date" #dateInput (change)="date=dateInput.valueAsDate; getAllPrescriptions()">
+            <div>
+                <select [(ngModel)]="drPracTimeName" (change)="getAllPrescriptions()">
+                    <option>Select time</option>
+                    <option *ngFor="let time of drAllPracTimes" [value]="time.drPracTimeName">
+                        {{time.drPracTimeName + ' ' + time.drPracStartTime + '-' + time.drPracEndTime}}
+                    </option>
+                </select>
+            </div>
+        </div>
+        <h3>All Prescriptions</h3>
+        <div *ngIf="prescriptions"  class="prescriptions">
+            <div fxLayout="row" fxLayoutAlign="space-between">
+                <div>
+                    Filter <input type="text" #input (keyup)="filterPrescriptions(input.value)">
+                </div>
+                <button (click)="getAllPrescriptions(true)">Refresh</button>
+            </div>
+            <hr>
+            <mat-card *ngFor="let prescription of prescriptions let i=index" class="prescription-container">
+                <mat-card-content>                    
+                    <div class="pat-info-box">
+                        <img [src]="prescription.profilePicUri" alt="">
+                        <span>{{prescription.patName}}</span>
+                        <span><b>S/O | C/O</b>: {{prescription.guardianName}}</span>
+                    </div>
+                    <h2 *ngIf="prescription.patDrugs===null">No Medicines</h2>
+                    <div *ngIf="prescription.patDrugs!==null" class="drugs-container">
+                        <mat-expansion-panel>
+                            <mat-expansion-panel-header>
+                                <h3>View Pat. Medicines</h3>
+                            </mat-expansion-panel-header>
+                            <div class="table-container">
+                                <table class="my-table">
+                                    <thead>
+                                        <tr>
+                                            <td colspan="7">
+                                                <h3 style="text-align: center;">
+                                                    Patient Prescription ({{ prescription.reportDate }})
+                                                </h3>
+                                        </td></tr>
+                                        <tr>
+                                            <td>Name</td>
+                                            <td>Dosage</td>
+                                            <td>Instruction</td>
+                                            <td>Quntity</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let drug of prescription.patDrugs">
+                                            <td>{{drug.patDrugName}}</td>
+                                            <td>{{drug.patDrugDosage}}</td>
+                                            <td>{{drug.patDrugInstruction}}</td>
+                                            <td>{{drug.drugGivenQuantity}}</td>
+                                        </tr>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <td colspan="7"><b>Total Price: </b>{{prescription.drugsPrice}}</td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </mat-expansion-panel>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+        </div> 
+    </div>
+</div>

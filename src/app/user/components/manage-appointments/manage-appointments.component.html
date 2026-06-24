@@ -1,0 +1,55 @@
+<div class="outer-container">
+    <div class="container">
+        <div *ngIf="allAppoints" >
+            <h2>All Appointments</h2>
+            <mat-card *ngFor="let ap of allAppoints"
+            class="appoint-box"
+            fxLayout="row"
+            fxLayoutAlign="space-between"
+            fxLayout.lt-md="column"
+            fxLayoutAlign.lt-md="center"
+            >
+                <div
+                class="dr-sec"
+                fxFlex="45%"
+                fxFlex.lt-md="100%"
+                fxLayout="column"
+                fxLayoutAlign="center center">
+                    <img [src]="ap.drProfilePicUri" alt="">
+                    <h2>Dr. {{ap.drName}}</h2>
+                    <small>{{ap.drSpecialty}} Specialist</small>
+                    <address>{{ap.drAddress}}</address>
+                    <small>Contact: {{ap.drPhoneNumber}}</small>
+                </div>
+                <div
+                fxFlex="55%"
+                fxFlex.lt-md="100%"
+                fxLayout="column"
+                fxLayoutAlign="space-between"
+                class="appoint-detail"
+                >
+                    <h2>Appointment Detail</h2>
+                    <p><label>Status: </label> {{ap.appointStatus}}</p>
+                    <p><label>Date: </label>{{ap.appointDate.split('T')[0]}}</p>
+                    <p>
+                        <label>Time: </label> {{ap.drPracTimeName}}, {{ap.drPracStartTime}}-{{ap.drPracEndTime}}
+                    </p>
+                    <p><label>Create Date: </label> {{ap.appointCreateDate}}</p>
+                    <div class="bottom-sec" fxLayout="row" fxLayoutAlign="space-between">
+                        <a *ngIf="ap.appointStatus!=='done' && ap.appointStatus!=='expired'"
+                        [routerLink]="[trackAppointRoute, {appointId: ap.appointId}]">Track</a>
+                        <button (click)="cancelAppoint(ap.appointId)">Cancel/Remove</button>
+                    </div>
+                </div>
+            </mat-card>
+        </div>
+        <div *ngIf="!allAppoints">
+            <mat-card>
+                <mat-card-title>
+                    <h2>You have not taken any appointments</h2>
+                </mat-card-title>
+            </mat-card>
+        </div>
+        <app-loading></app-loading>
+    </div>
+</div>

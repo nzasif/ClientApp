@@ -1,0 +1,94 @@
+<div class="outer-container">
+    <div class="container">
+        <div fxLayout="column" fxLayoutGap="20px" *ngIf="appointment">
+            <mat-card fxLayout="row"
+            fxLayoutAlign="center" class="img-sec">
+                <div>
+                    <img [src]="appointment.profilePicUri">
+                    <h2> {{appointment.patName}} </h2>
+                </div>
+            </mat-card>
+            <div
+            fxLayout="row"
+            fxLayoutAlign="space-between start"
+            fxLayout.lt-md="column"
+            fxLayoutAlign.lt-md="center"
+            >
+            <table class="my-ver-table">
+                <thead>
+                    <tr>
+                        <th colspan="2">
+                            <h2>Pat. Details</h2>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>Phone number</th>
+                        <td>{{appointment.patPhoneNumber}}</td>
+                    </tr>
+                    <tr>
+                        <th>Address</th>
+                        <td>{{appointment.patAddress}}</td>
+                    </tr>
+                    <tr>
+                        <th>Date of Birth</th>
+                        <td>{{appointment.patDOB}}</td>
+                    </tr>
+                    <tr>
+                        <th>Gender</th>
+                        <td>{{appointment.patGender}}</td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="my-ver-table">
+                <thead>
+                    <tr>
+                        <th colspan="2">
+                            <h2>Appointment Details</h2>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>Status</th>
+                        <td>{{appointment.appointStatus}}</td>
+                    </tr>
+                    <tr>
+                        <th>Appointment Date</th>
+                        <td>{{appointment.appointDate}}</td>
+                    </tr>
+                    <tr>
+                        <th>Taken at:</th>
+                        <td>{{appointment.appointCreateDate}}</td>
+                    </tr>
+                    <tr>
+                        <th>Time</th>
+                        <td>
+                            {{appointment.drPracTimeName}},&nbsp;
+                            {{appointment.drPracStartTime}} - 
+                            {{appointment.drPracEndTime}}
+                        </td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>                        
+                        <td>
+                            <button (click)="goBack()">Back</button>
+                        </td>
+                        <td *ngIf="appointment.isRejected">
+                            <button mat-stroked-button
+                            style="background-color: rgb(58, 58, 255); color: white"
+                            (click)="unRejectAppointment()">Un-Reject</button>
+                        </td>
+                        <td *ngIf="!appointment.isRejected">
+                            <button mat-stroked-button
+                            style="background-color: rgb(224, 15, 0); color: white"
+                            (click)="rejectAppointment()">Reject</button>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>

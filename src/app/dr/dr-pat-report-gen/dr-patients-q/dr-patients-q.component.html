@@ -1,0 +1,74 @@
+<div class="patient-seq">
+    <div fxLayout="row" fxLayoutAlign="space-between start">
+        <div class="filter">
+            <input #filterName>
+            <button (click)="filter(filterName.value)">Filter</button>
+        </div>
+        <div fxLayout="row" fxLayoutGap="5px">
+            <div class="switch-time" *ngIf="drPracTimes">
+                <label for="drPracTimeName">Switch Time</label>
+                <mat-radio-group [disabled]="inProcess"
+                [(ngModel)]="currentDrPracTimeName"
+                    (change)="resetTodayTimeAppointments()">
+                    <mat-radio-button *ngFor="let time of drPracTimes"
+                    [value]="time.drPracTimeName">
+                        {{time.drPracTimeName}}
+                    </mat-radio-button>
+              </mat-radio-group>
+            </div>
+            <div class="switch-time" *ngIf="!(drPracTimes)">
+                No Prac. Times specified.
+            </div>
+            <button mat-stroked-button
+            [disabled]="inProcess" (click)="resetTodayTimeAppointments(true)">
+                <img src='../../../../assets/img/icons/refresh2.png' width="25px" height="25px">
+            </button>
+        </div>
+    </div>
+    <mat-card style="background: rgb(244, 244, 253); padding: 5px; margin-bottom: 5px;">
+        <cdk-virtual-scroll-viewport
+        class="virtual-layout" 
+        itemSize='205'
+        fxLayout='row' 
+        fxFlexAlign='center'
+        orientation='horizontal'>
+
+            <div *cdkVirtualFor="let appointment of todayTimeAppointments; let i =index;" 
+            class="items" 
+            fxFlex='205px'
+            (click)="appointmentClicked(appointment.appointId, i);">
+                <mat-card
+                class="item"
+                [ngClass]="{
+                    'pending-appoint': appointment.appointStatus === 'pending',
+                    'waiting-appoint': appointment.appointStatus === 'waiting',
+                    'done-appoint': appointment.appointStatus === 'done',
+                    'selected-appoint': i === currentIndex
+                }">                        
+                    <span class="appoint-status"> {{appointment.appointStatus}}</span>
+                    <div  fxLayout="row"  fxLayoutGap="15px">
+                        <div fxLayout="column" fxLayoutGap="5px">
+                            <img [src]="appointment.profilePicUri">
+                            <a [routerLink]="[ appointViewRoute, {
+                                    appointId: appointment.appointId
+                                }]"
+                                title="view Appointment detail">
+                                {{ appointment.patName | shortPatName }} 
+                            </a>
+                        </div>
+                        <div fxLayout="column" fxLayoutGap="0px">
+                            <p>DOB: <small>{{ appointment.patDOB }}</small></p>
+                            <p>Sex: <small>{{ appointment.patGender }}</small></p>
+                            <p>Seq. No.: <small>{{ i + 1 }}</small></p>
+                        </div>
+                    </div>
+
+                    <div class="xray-lab-status">
+                        Xrays: <small>{{appointment.xrayStatus}}</small> &nbsp;
+                        Lab: <small>{{appointment.labStatus}}</small>
+                    </div>
+                </mat-card>
+            </div>
+        </cdk-virtual-scroll-viewport>
+    </mat-card>
+</div>

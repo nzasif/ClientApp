@@ -1,0 +1,50 @@
+<div class="outer-container">
+    <div class="container">
+        <h2>Pateints Reviews</h2>
+        <div class="monthly-search-box">
+            Year: 
+            <select [(ngModel)]="reviewYear" (change)="getReviews()">
+                <option *ngFor="let y of yearArray" [value]="y">
+                    {{y}}
+                </option>
+            </select>
+            Month: 
+            <select [(ngModel)]="reviewMonth" (change)="getReviews()">
+                <option *ngFor="let m of monthsArray" [value]="m">
+                    {{m}}
+                </option>
+            </select>
+        </div>
+        <br>
+        <div *ngIf="reviews" class="review-container">
+            <div  *ngFor="let review of reviews"  class="review-box">
+                <div fxLayout="row" fxLayoutAlign="space-between" class="review-top">
+                    <div>
+                        <img [src]="review.patProfilePicUri" alt="" width="40" height="40">
+                        <span>{{review.patName}}</span>
+                    </div>
+                    <div>
+                        <span>{{review.reviewDate}}</span>
+                        &nbsp;&nbsp;&nbsp;&nbsp;
+                        <span>{{review.isReported ? 'Reported' : null}}</span>
+                    </div>
+                </div>
+                <div class="rating">
+                    <p>
+                        Patient is 
+                        {{(review.rating===0)? 'not satisfied': (review.rating > 3)? 'very satisfied': 'satisfied'}}
+                        by your services.
+                    </p>
+                </div>
+                <div class="review-text-box">
+                    <p>{{review.reviewText}}</p>
+                </div>
+                <div fxLayout="row" fxLayoutAlign="space-between" class="review-bottom">
+                    <button (click)="toggleReportReview(review.reviewId)">
+                        {{review.isReported ? 'UnReport' : 'Report'}}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

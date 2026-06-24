@@ -1,0 +1,38 @@
+<div fxLayout="column" fxLayoutGap="5px">
+  <mat-form-field appearance="outline" class="form-fields">
+    <mat-label>Symptoms</mat-label>
+    <textarea matInput class="inputs" [(ngModel)]="symptoms" (blur)="saveDiagnosisReport()">
+    </textarea>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="form-fields">
+    <mat-label>Diagnosis</mat-label>
+    <textarea matInput class="inputs" [(ngModel)]="diagnosis" (blur)="saveDiagnosisReport()">
+    </textarea>
+  </mat-form-field>
+
+  <div>
+    <app-dr-pat-drugs-form></app-dr-pat-drugs-form>
+  </div>
+
+  <mat-form-field appearance="outline" class="form-fields">
+    <mat-label>Remarks</mat-label>
+    <textarea matInput class="inputs" [(ngModel)]="remarks" (blur)="saveDiagnosisReport()">
+    </textarea>
+  </mat-form-field>
+
+  <div
+  fxLayout="row"
+  fxLayoutAlign="space-between">
+      <button [disabled]="inProcess" mat-stroked-button class="gen-report-btn" (click)="generateReport()">
+        Submit Report
+      </button>
+      <div>
+        <button [disabled]="inProcess"
+        *ngIf="intitReportView!==undefined && !intitReportView.isPending" mat-stroked-button (click)="reOpenReport()">
+          Reopen Report
+        </button>
+        <button [disabled]="inProcess" mat-button (click)="cancelReport()" class="cancel-btn">Cancel Report</button>
+      </div>
+  </div>
+</div>

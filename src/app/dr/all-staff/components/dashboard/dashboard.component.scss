@@ -1,0 +1,21 @@
+.main {
+    margin: 20px;
+    background: rgb(192, 253, 255);
+    padding: 20px;
+
+    div {
+        padding: 10px;
+        border: 1px solid black;
+
+        h2 {
+            border-bottom: black 2px solid;
+            text-align: center;
+        }
+
+        a {
+            text-align: center;
+            font-size: large;
+            font-weight: bold;
+        }
+    }
+}

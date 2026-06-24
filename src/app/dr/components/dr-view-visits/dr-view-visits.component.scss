@@ -1,0 +1,10 @@
+.outer-container {
+    background-color: rgb(236, 236, 236);
+    padding-top: 20px;
+    .container {
+        width: 800px;
+        margin: 10px auto;
+        padding: 10px;
+        background-color: rgb(250, 250, 250);
+    }
+}

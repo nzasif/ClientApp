@@ -1,0 +1,17 @@
+div {
+    padding: 5px;
+    border: 1px solid black;
+
+    .error {
+        color: rgb(199, 0, 0);
+    }
+
+    .success {
+        color: rgb(0, 136, 59);
+    }
+
+    .error, .success {
+        padding: 10px;
+        font-weight: bold;
+    }
+}

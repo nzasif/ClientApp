@@ -1,0 +1,23 @@
+.drug-form-container {
+    padding: 5px;
+
+    h3 {
+        border-bottom: 2px solid black;
+    }
+
+    .table-container {
+        max-height: 200px;
+        overflow: auto;
+
+    }
+
+    .drugs-form {
+        background-color: rgb(233, 233, 233);
+        padding: 10px;
+        transition: all ease-in-out 0.6s;
+    }
+
+    .is-edit {
+        background-color: rgb(255, 238, 203);
+    }
+}

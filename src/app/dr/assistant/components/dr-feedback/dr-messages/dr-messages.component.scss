@@ -1,0 +1,53 @@
+.messages-container {
+    background: #C5DDEB;
+    padding: 10px;
+
+    .msg-container {
+        margin: 5px;
+        width: 100%;
+        .msg-box {
+            background: #daedff;
+            border: 1px rgb(164, 164, 255) solid;
+            width: 60%;
+            margin-top: 5px;
+            
+            .msg-top {
+                padding: 5px;
+                background: rgb(195, 195, 250);
+            }
+
+            .msg-text-box {
+                p {
+                    padding: 5px;
+                }
+            }
+
+            .msg-bottom {
+                padding: 5px;
+                background: rgb(228, 228, 255);
+            }
+        }
+    }
+
+    .reply-container {
+        margin-bottom: 2px;
+        width: 100%;
+        
+        .reply-box {
+            background: rgb(255, 249, 196);
+            margin-bottom: 2px;
+            width: 60%;
+            .reply-top {
+                background: rgb(172, 129, 0);
+                color: white;
+                padding: 5px;
+            }
+    
+            .reply-text-box {
+                p {
+                    padding: 5px;
+                }
+            }
+        }
+    }
+}

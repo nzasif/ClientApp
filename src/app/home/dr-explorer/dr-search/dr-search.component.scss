@@ -1,0 +1,148 @@
+.container {
+  background: url('../../../../assets/img/bgs/pattren1.png') repeat;
+  min-height: 100%;
+  padding-top: 20px;
+
+  .not-found {
+    width: 50%;
+    margin: 40px auto;
+    background-color: rgba(0, 0, 0, 0.575);
+    
+    h1 {
+      text-align: center;
+      color: white;
+    }
+  }
+
+  .dr-search-box {
+    box-sizing: border-box;
+    padding: 10px;
+    max-width: 800px;
+    margin: 10px auto;
+    background-color: rgb(253, 243, 231);
+    border-top: solid black 3px;
+    border-right: solid black 3px;
+    border-bottom: solid rgb(133, 133, 133) 3px;
+    border-left: solid rgb(133, 133, 133) 1px 3px;
+    box-shadow: rgb(138, 138, 138) 2px 2px 5px;
+  
+    h3 {
+      border-bottom: 1px solid rgb(34, 34, 34);
+    }
+  
+    .filters {
+      .mat-radio-button {
+        padding: 5px !important;
+        margin-right: 15px !important;
+      }
+    }
+
+    .error {
+      padding: 5px;
+      text-align: left;
+      background-color: rgb(224, 0, 0);
+      color: whitesmoke;
+    }
+  }
+
+  .dr-container {
+    margin: 10px auto;
+    max-width: 800px;
+
+    .found-results {
+      width: 100%;
+      padding: 5px;
+      text-align: left;
+      background-color: whitesmoke;
+    }
+
+    .dr-profile {
+      box-sizing: border-box;
+      padding: 5px 10px;
+      margin-bottom: 10px;
+      width: 100%;
+      .img-sec {
+        padding: 5px;
+
+        img {
+          width: 250px;
+          height: 250px;
+        }
+    
+        h2 {
+          box-sizing: border-box;
+          padding: 0 5px;
+          margin-bottom: 0;
+          border-left: solid black 2px;
+          background-color: rgb(243, 243, 243);
+          width: 250px;
+        }
+      }
+    
+      .dr-detail {
+        box-sizing: border-box;
+        padding: 5px 10px;
+        border-left: 2px blue solid;
+        text-align: center;
+        min-height: 300px;
+
+        h2 {
+          background-color: rgb(34, 34, 34);
+          color: white;
+          padding: 5px;
+        }
+        p {
+          label {
+            padding: 5px;
+            font-weight: bold;
+          }
+          text-align: left;
+          padding: 2px;
+          border-bottom: 2px solid rgb(71, 71, 71);
+        }
+
+        a {
+          text-decoration: none;
+          margin-top: 10px;
+          padding: 10px;
+          background-color: rgb(207, 92, 50);
+          color: white;
+        }
+      }
+    }
+  }
+
+  
+  .top-dr-sec {
+    border-top: 10px solid #007ada;
+    background: #fdfdfd;
+    h1 {
+        background: #007ada;
+        width: 18%;
+        padding: 15px 20px;
+        color: white;
+        border-bottom-right-radius: 100%;
+        margin-top: -7px;
+        font-weight: bolder;
+    }
+
+    .dr-container {
+        .top-dr {
+            background-color: rgb(236, 236, 236);
+            padding: 10px 0;
+            margin-bottom: 20px;
+
+            &:hover {
+                background-color: rgb(245, 245, 245);
+            }
+
+            a {
+                text-decoration: none;
+                padding: 10px 20px;
+                background-color: rgb(236, 75, 0);
+                color: white;
+            }
+        }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+.history-container {
+    min-height: 400px;
+    .history {
+        margin: 10px;
+        border: 1px lightgreen solid;
+        background-color: rgb(163, 195, 253);
+    
+        .history-title {
+            background-color: lightblue;
+            border-bottom: 1px solid black;
+            padding: 10px;
+            
+            p {
+                margin: 0;
+                padding: 0;
+                text-align: center;
+            }
+        }
+    
+        .diagnosis-container {
+            margin: 5px;
+            padding: 10px;
+            background-color: rgb(223, 234, 255);
+            h4 {
+                border-bottom: 1px solid rgb(2, 0, 145);
+            }
+        }
+    }
+        
+}

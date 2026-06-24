@@ -1,0 +1,49 @@
+.outer-container {    
+    .container {
+        h2 {
+            margin: 10px 20px;
+        }
+        .payments {
+            padding: 10px;
+        
+            .payment-continer {
+                margin: 10px;
+                
+                .pat-info-box {
+                    border-bottom: 2px solid green;
+                    width: 100%;
+                    img {
+                        width: 60px;
+                        height: 60px;
+                    }
+            
+                    span {
+                        display: inline-block;
+                        padding: 10px;
+                        font-size: 20px;
+                    }
+                }
+                .payment-info-box {
+                    padding: 10px;
+                    max-width: 600px;
+        
+                    p {
+                        span {
+                            font-weight: bold;    
+                        }
+                    }
+                }
+        
+                .action-bar {
+                    border-top: 2px solid green;
+                    padding-top: 5px;
+        
+                    button {
+                        background: lightgreen;
+                    }
+                }
+            }
+        
+        }
+    }
+}

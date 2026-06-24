@@ -1,0 +1,8 @@
+<h4>send message</h4>
+<div [formGroup]="sendMessageForm">
+    <mat-form-field>
+        <textarea matInput formControlName="messageText"></textarea>
+    </mat-form-field>
+    <br>
+    <button [disabled]="inProcess" (click)="sendMessage()">send</button>
+</div>

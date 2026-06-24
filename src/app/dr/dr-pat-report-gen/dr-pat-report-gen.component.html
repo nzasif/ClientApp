@@ -1,0 +1,27 @@
+<div class="report-gen-container">
+    <h2>Check Patient</h2>
+    <div class="pat-q">
+        <app-dr-patients-q></app-dr-patients-q>
+    </div>    
+    <div class="report-container">
+        <mat-tab-group>
+
+            <mat-tab label="Patient Report" dynamicHeight>
+                <app-dr-pat-report></app-dr-pat-report>
+            </mat-tab>
+
+            <mat-tab color="primary" label="Lab" dynamicHeight>
+                <app-dr-pat-test-refer-form></app-dr-pat-test-refer-form>
+            </mat-tab>
+
+            <mat-tab color="primary" label="Xray" dynamicHeight>
+                <app-dr-pat-xray-refer-form></app-dr-pat-xray-refer-form>
+            </mat-tab>
+
+            <mat-tab color="primary" label="Pat. History" dynamicHeight>
+                <app-dr-pat-history></app-dr-pat-history>
+            </mat-tab>
+
+        </mat-tab-group>
+    </div>
+</div>

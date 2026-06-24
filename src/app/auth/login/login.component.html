@@ -1,0 +1,38 @@
+<div class="container"
+fxLayout="row"
+fxLayoutAlign="center center"
+>
+    <mat-card class="form-container">
+        <img src="../../../assets/img/icons/lock.png" alt=""
+        style="display: block; margin: 10px auto;">
+        <form
+        [formGroup]="loginForm"
+        (ngSubmit)="login()"
+        fxLayout="column"
+        fxLayoutGap="10px">
+            <mat-form-field>
+                <mat-label>
+                    User Name / email
+                </mat-label>
+                <input matInput type="text" formControlName="userName">
+                <mat-error></mat-error>
+            </mat-form-field>
+            
+            <mat-form-field>
+                <mat-label>Password</mat-label>
+                <input matInput type="password" formControlName="password">
+                <mat-error></mat-error>
+            </mat-form-field>
+            <div fxLayout="row"
+            fxLayoutAlign="space-between">
+                <button mat-stroked-button type="submit"
+                [disabled]="inProcess">
+                    Login
+                </button>
+                <div style="margin: 10px">
+                    &nbsp; Not registred? &nbsp; <a [routerLink]="[signupRoute]">Signup</a>
+                </div>
+            </div>
+        </form>
+    </mat-card>
+</div>

@@ -1,0 +1,114 @@
+<div fxLayout='column' fxLayoutGap="10px" class="drug-form-container">
+  <div fxLayout="row" fxLayoutAlign="space-between">
+    <h3>Suggest Medicines</h3>
+    <button mat-stroked-button
+    [disabled]="inProcess" (click)="getAllPatDrugs(true)" style="position: relative">
+        <img src='../../../../assets/img/icons/refresh2.png' width="25px" height="25px">
+    </button>
+  </div>    
+  <div class="table-container">
+    <table class="my-table">
+      <thead>
+        <tr>
+          <th>Drug Name</th>
+          <th>Dosage</th>
+          <th>Timing</th>
+          <th>Quantity</th>
+          <th></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody *ngIf="patDrugs">
+        <tr *ngFor="let patDrug of patDrugs; let i=index">
+          <td> {{patDrug.patDrugName}} </td>
+          <td> {{patDrug.patDrugDosage}} </td>
+          <td> {{patDrug.patDrugTime}} </td>
+          <td> {{patDrug.drugGivenQuantity}} </td>
+          <td> <button (click)="setFormForEditPatDrug(patDrug.patDrugId)">edit</button> </td>
+          <td> <button (click)="removePatDrug(patDrug.patDrugId)">X</button> </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div [formGroup]="drugsForm" 
+  [ngClass]="{'is-edit': isEdit, 'drugs-form': true}"
+  fxLayout="row"
+  fxLayoutAlign="space-between"
+  fxLayout.lt-md="column" 
+  fxLayoutAlign.lt-md="center"
+  fxLayoutGap.lt-md="0px"
+  >
+      <div fxLayout="column" fxFlex="45%" fxFlex.lt-md="100%">
+        <mat-form-field class="form-field">
+          <mat-label>Drug Name</mat-label>
+          <input type="text" matInput formControlName="drugName" placeholder="medicine_name (type) (weight)"
+          [matAutocomplete]="drugAutocomplete">
+          <!-- [displayWith] auto send the parameter to the given method (displayFilteredDrugName),
+            the param is taken from [value] property of matOption
+          -->
+          <mat-autocomplete autoActiveFirstOption #drugAutocomplete="matAutocomplete">
+            <mat-option *ngFor="let drugName of filteredDrugNames | async" [value]="drugName">
+              {{ drugName }}
+            </mat-option>
+          </mat-autocomplete>
+          <mat-error *ngIf="drugName.hasError('required')">
+            Drug Name is <strong>required</strong>
+          </mat-error>
+          <mat-error *ngIf="drugName.hasError('notValid')">
+            Drug Name should be in the formate e.g name (type) (5mg|5ml)
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="form-field">
+          <mat-label>Drug Time</mat-label>
+          <input type="text" matInput formControlName="patDrugTime" [matAutocomplete]="drugTimeAutocomplete">
+          <mat-autocomplete autoActiveFirstOption #drugTimeAutocomplete="matAutocomplete">
+            <mat-option *ngFor="let drugTime of filteredDrugTimes | async" [value]="drugTime">
+              {{ drugTime }}
+            </mat-option>
+          </mat-autocomplete>
+        </mat-form-field>
+
+        <mat-form-field class="form-field">
+          <mat-label>Drug Quantity</mat-label>
+          <input type="number" matInput formControlName="patDrugGivenQuantity">
+          <mat-error *ngIf="drugQuanitityNotAvail">
+            The drug available quantity is less then the given; update it <a href="">here</a>
+          </mat-error>
+          <mat-error *ngIf="patDrugDosage.hasError('minLenght')">
+            Min-Lenght is => 1
+          </mat-error>
+          <mat-error *ngIf="patDrugDosage.hasError('maxLenght')">
+            Max-Lenght is => 50
+          </mat-error>
+        </mat-form-field>
+      </div>
+        
+      <div fxLayout="column" fxFlex="45%" fxFlex.lt-md="100%">
+        <mat-form-field class="form-field">
+          <mat-label>Drug Dosage</mat-label>
+          <input type="text" matInput formControlName="patDrugDosage" [matAutocomplete]="drugDosageAutocomplete">
+          <mat-autocomplete autoActiveFirstOption #drugDosageAutocomplete="matAutocomplete">
+            <mat-option *ngFor="let drugDosage of filteredDrugDosage | async" [value]="drugDosage">
+              {{ drugDosage }}
+            </mat-option>
+          </mat-autocomplete>
+        </mat-form-field>
+
+        <mat-form-field class="form-field">
+          <mat-label>Drug Instruction</mat-label>
+          <input type="text" matInput formControlName="patDrugInstruction">
+        </mat-form-field>
+
+        <div>
+          <button *ngIf="!isEdit" [disabled]="(currentReportId === null)"
+          mat-stroked-button (click)="addPatDrug()">Add</button>
+
+          <button mat-stroked-button *ngIf="isEdit" [disabled]="(currentReportId === null)"
+          (click)="updatePatDrug()">Update</button>
+          <button mat-stroked-button *ngIf="isEdit" [disabled]="(currentReportId === null)"
+          (click)="resetForm(); isEdit=false">Cancel</button>
+        </div>
+      </div>
+  </div>

@@ -1,0 +1,16 @@
+<div [formGroup]="updateEmailForm" class="email-form">
+    <h3>Change Email</h3>
+    <div
+    fxLayout="row"
+    fxLayoutGap="20px"
+    fxLayout.lt-md="column"
+    fxLayoutGap.lt-md="10px">
+        <mat-form-field appearance = "standard">
+            <input matInput placeholder="new Email" type="email" formControlName="newEmail">
+        </mat-form-field>
+        <mat-form-field appearance = "standard">
+            <input matInput placeholder="password to confirm" type="password" formControlName="password">
+        </mat-form-field>
+    </div>
+    <button [disabled]="inProcess" (click)="updateEmail()">Update</button>
+</div>

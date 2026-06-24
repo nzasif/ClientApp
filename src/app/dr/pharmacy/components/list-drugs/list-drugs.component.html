@@ -1,0 +1,46 @@
+<div class="outer-container">
+    <div class="container">
+        <div fxLayout="row" fxLayoutAlign="space-between">
+            <h2>All Drugs</h2>
+            <a [routerLink]="[ addNewRoute ]">Add New</a>
+        </div>
+        <div>
+            filter <input type="text" #input (keyup)="filterDrugs(input.value)">
+        </div>
+        <div class="table-container">
+            <table class="my-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Formula</th>
+                        <th>Company</th>
+                        <th>Expiry Date</th>
+                        <th>Sale price</th>
+                        <th>Purchase price</th>
+                        <th>Quantity</th>
+                        <th>Type </th>
+                        <th>Weight </th>
+                        <th>Edit</th>
+                        <th>Remove</th>
+                    </tr>
+                </thead>
+                <tbody *ngIf="allDrugs!==null">
+                    <tr *ngFor="let drug of allDrugs">
+                        <td>{{drug.drugName}}</td>
+                        <td>{{drug.drugFormula}}</td>
+                        <td>{{drug.drugCompany}}</td>
+                        <td>{{drug.drugExpiryDate}}</td>
+                        <td>{{drug.drugSalePrice}}</td>
+                        <td>{{drug.drugPurchasePrice}}</td>
+                        <td>{{drug.drugAvailQuantity}}</td>
+                        <td>{{drug.drugType}}</td>
+                        <td>{{drug.drugWeight}}</td>
+                
+                        <td><button (click)="edit(drug.drugId)">Edit</button></td>
+                        <td><button (click)="delete(drug.drugId)">x</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

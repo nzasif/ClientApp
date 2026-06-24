@@ -1,0 +1,74 @@
+<div fxLayout='column' fxLayoutGap="5px" class="xray-form-container">
+  <div fxLayout="row" fxLayoutAlign="space-between">
+    <h3>Pat Xrays</h3>
+    <button [disabled]="inProcess" (click)="resetPatXrays(true)">
+      <img src='../../../../assets/img/icons/refresh2.png' width="25px" height="25px">
+    </button>
+  </div>    
+  <div class="table-container">
+    <table class="my-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Fee</th>
+          <th>Refer date</th>
+          <th>Submit date</th>
+          <th>Result</th>
+          <th>Attachment</th>
+          <th>Add-Result</th>
+          <th>Remove</th>
+        </tr>
+      </thead>
+      <tbody *ngIf="patXrays">
+        <tr *ngFor="let xray of patXrays">
+          <td>{{xray.xrayName}}</td>
+          <td>{{xray.xrayType}}</td>
+          <td>{{xray.xrayFee}}</td>
+          <td>{{xray.xrayReferredDateTime}}</td>
+          <td>{{xray.xraySubmitDateTime}}</td>
+          <td>{{xray.xrayResult}}</td>
+          <td>
+            <ng-container *ngIf="xray.attachmentUri; else noAttachment">
+              <a [href]="xray.attachmentUri" target="_blank">Attachment</a>
+            </ng-container>
+            <ng-template #noAttachment>
+              no-attachment
+            </ng-template>
+          </td>
+          <td><button (click)="addXrayResult(xray.xrayId)">Add Result</button></td>
+          <td><button (click)="removeXray(xray.xrayId)">X</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+    <div [formGroup]="patReferXrayForm"  fxLayout="row" fxLayoutAlign="space-between">
+          <mat-form-field class="form-fields">
+            <mat-label>Xray Name</mat-label>
+            <input type="text" matInput formControlName="xrayName" [matAutocomplete]="xrayNameAutocomplete">
+            <mat-autocomplete #xrayNameAutocomplete="matAutocomplete">
+              <mat-option *ngFor="let xrayName of filteredXrayNames | async" [value]="xrayName">
+                {{ xrayName }}
+              </mat-option>
+            </mat-autocomplete>
+          </mat-form-field>
+
+          <mat-form-field class="form-fields">
+            <mat-label>Xray Type</mat-label>
+            <input type="text" matInput formControlName="xrayType" [matAutocomplete]="xrayXrayAutocomplete">
+            <mat-autocomplete #xrayXrayAutocomplete="matAutocomplete">
+              <mat-option *ngFor="let xrayType of filteredXrayTypes | async" [value]="xrayType">
+                {{ xrayType }}
+              </mat-option>
+            </mat-autocomplete>
+          </mat-form-field>
+
+          <div>
+            <button mat-stroked-button (click)="referXray()"
+            [disabled]="(currentReportId==null||inProcess==true)">
+              Refer Xray
+            </button>
+          </div>
+    </div>
+</div>

@@ -1,0 +1,110 @@
+.outer-container {
+    .container {
+        .dr-profile {
+            box-sizing: border-box;
+            padding: 5px 10px;
+            margin-bottom: 10px;
+            width: 100%;
+            background-color: rgb(250, 250, 250);
+            .img-sec {
+              padding: 5px;
+      
+              img {
+                width: 250px;
+                height: 250px;
+              }
+          
+              h2 {
+                box-sizing: border-box;
+                width: 250px;
+                padding: 0 5px;
+                margin-bottom: 0;
+                border-left: solid black 2px;
+                background-color: rgb(243, 243, 243);
+              }
+            }
+          
+            .dr-detail {
+              box-sizing: border-box;
+              padding: 5px 10px;
+              border-left: 2px blue solid;
+              text-align: center;
+              min-height: 300px;
+      
+              h2 {
+                text-align: left;  
+                padding: 5px;
+              }
+      
+              a {
+                width: 90%;
+                display: block;
+                margin: 10px 10px auto;
+                padding: 10px;
+                text-decoration: none;
+                background-color: rgb(0, 87, 248);
+                color: white;
+              }
+            }
+          }
+
+        .dr-details {
+            width: 100%;
+            background-color: rgb(253, 253, 253);
+            padding: 5px;
+            margin-top: 10px;
+            .detail-sec {
+                box-shadow: 1px 1px rgb(180, 180, 180) 2px;
+                h3 {
+                    background-color: rgb(230, 230, 230);
+                    border-left: 2px solid black;
+                    padding: 2px 5px;
+                    margin-bottom: 0;;
+                }
+
+                ul {
+                    list-style: none;
+                    background-color: rgb(244, 244, 244);
+                    padding: 5px;
+                    margin-top: 0;;
+                    li {
+                        padding: 5px;
+                    }
+                }
+            }
+        }
+    
+        .pat-reviews {
+            width: 100%;
+            background-color: rgb(253, 253, 253);
+            padding: 5px;
+            margin-top: 10px;
+            h3 {
+                border-bottom: 2px solid black;;
+            }
+
+            .pat-review {
+                margin-bottom: 10px;
+                border-left: 2px solid rgb(0, 0, 114);
+                background-color: rgb(239, 244, 255);
+                .review-header {
+                    border-bottom: 1px solid black;
+                    background-color:  rgb(214, 227, 255);
+                    p {
+                        margin: 0;
+                        padding: 5px 10px;
+                    }
+                }
+                span {
+                  background: #d5dff3;
+                  padding: 5px;
+                  display: block
+                }
+                .review-text {
+                    padding: 10px !important;
+                    max-width: 400px;
+                }   
+            }
+        }
+    }
+}

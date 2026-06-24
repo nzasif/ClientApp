@@ -1,0 +1,16 @@
+<div [formGroup]="updateUserNameForm" class="user-name-form">
+    <h3>Change User Name</h3>
+    <div 
+    fxLayout="row"
+    fxLayoutGap="20px"
+    fxLayout.lt-md="column"
+    fxLayoutGap.lt-md="10px">
+        <mat-form-field appearance = "standard">
+            <input matInput placeholder="new user name" type="text" formControlName="newUserName">
+        </mat-form-field>
+        <mat-form-field appearance = "standard">
+            <input matInput placeholder="password" type="password" formControlName="password">
+        </mat-form-field>
+    </div>
+    <button [disabled]="inProcess" (click)="updateUserName()">Update</button>
+</div>

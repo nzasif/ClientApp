@@ -1,0 +1,424 @@
+/**
+* Generated theme by Material Theme Generator
+* https://materialtheme.arcsine.dev
+*/
+
+@import '~@angular/material/theming';
+// Include the common styles for Angular Material. We include this here so that you only
+// have to load a single css file for Angular Material in your app.
+
+// Fonts
+@import url('https://fonts.googleapis.com/css?family=Roboto:300,400,500');
+     
+$fontConfig: (
+  display-4: mat-typography-level(112px, 112px, 300, 'Roboto', -0.0134em),
+  display-3: mat-typography-level(56px, 56px, 400, 'Roboto', -0.0089em),
+  display-2: mat-typography-level(45px, 48px, 400, 'Roboto', 0.0000em),
+  display-1: mat-typography-level(34px, 40px, 400, 'Roboto', 0.0074em),
+  headline: mat-typography-level(24px, 32px, 400, 'Roboto', 0.0000em),
+  title: mat-typography-level(20px, 32px, 500, 'Roboto', 0.0075em),
+  subheading-2: mat-typography-level(16px, 28px, 400, 'Roboto', 0.0094em),
+  subheading-1: mat-typography-level(15px, 24px, 500, 'Roboto', 0.0067em),
+  body-2: mat-typography-level(14px, 24px, 500, 'Roboto', 0.0179em),
+  body-1: mat-typography-level(14px, 20px, 400, 'Roboto', 0.0179em),
+  button: mat-typography-level(14px, 14px, 500, 'Roboto', 0.0893em),
+  caption: mat-typography-level(12px, 20px, 400, 'Roboto', 0.0333em),
+  input: mat-typography-level(inherit, 1.125, 400, 'Roboto', 1.5px)
+);
+
+/////////////////////// Light Theme Config starts ////////////////////////////////
+
+// Light Theme Text
+$dark-text: #000000;
+$dark-primary-text: rgba($dark-text, 0.87);
+$dark-accent-text: rgba($dark-primary-text, 0.54);
+$dark-disabled-text: rgba($dark-primary-text, 0.38);
+$dark-dividers: rgba($dark-primary-text, 0.12);
+$dark-focused: rgba($dark-primary-text, 0.12);
+
+$mat-light-theme-foreground: (
+  base:              black,
+  divider:           $dark-dividers,
+  dividers:          $dark-dividers,
+  disabled:          $dark-disabled-text,
+  disabled-button:   rgba($dark-text, 0.26),
+  disabled-text:     $dark-disabled-text,
+  elevation:         black,
+  secondary-text:    $dark-accent-text,
+  hint-text:         $dark-disabled-text,
+  accent-text:       $dark-accent-text,
+  icon:              $dark-accent-text,
+  icons:             $dark-accent-text,
+  text:              $dark-primary-text,
+  slider-min:        $dark-primary-text,
+  slider-off:        rgba($dark-text, 0.26),
+  slider-off-active: $dark-disabled-text,
+);
+
+// Background config
+// Light bg
+$light-background:    #d6d6d6;
+$light-bg-darker-5:   darken($light-background, 5%);
+$light-bg-darker-10:  darken($light-background, 10%);
+$light-bg-darker-20:  darken($light-background, 20%);
+$light-bg-darker-30:  darken($light-background, 30%);
+$light-bg-lighter-5:  lighten($light-background, 5%);
+$dark-bg-alpha-4:     rgba(#2c2c2c, 0.04);
+$dark-bg-alpha-12:    rgba(#2c2c2c, 0.12);
+
+$mat-light-theme-background: (
+  background:               $light-background,
+  status-bar:               $light-bg-darker-20,
+  app-bar:                  $light-bg-darker-5,
+  hover:                    $dark-bg-alpha-4,
+  card:                     $light-bg-lighter-5,
+  dialog:                   $light-bg-lighter-5,
+  disabled-button:          $dark-bg-alpha-12,
+  raised-button:            $light-bg-lighter-5,
+  focused-button:           $dark-focused,
+  selected-button:          $light-bg-darker-20,
+  selected-disabled-button: $light-bg-darker-30,
+  disabled-button-toggle:   $light-bg-darker-10,
+  unselected-chip:          $light-bg-darker-10,
+  disabled-list-option:     $light-bg-darker-10,
+);
+/////////////////////// Light Theme Config ends ////////////////////////////////
+
+/////////////////////// Dark Theme Config starts ////////////////////////////////
+// Dark Theme text
+$light-text: #292929;
+$light-primary-text: $light-text;
+$light-accent-text: rgba($light-primary-text, 0.7);
+$light-disabled-text: rgba($light-primary-text, 0.5);
+$light-dividers: rgba($light-primary-text, 0.12);
+$light-focused: rgba($light-primary-text, 0.12);
+
+$mat-dark-theme-foreground: (
+  base:              $light-text,
+  divider:           $light-dividers,
+  dividers:          $light-dividers,
+  disabled:          $light-disabled-text,
+  disabled-button:   rgba($light-text, 0.3),
+  disabled-text:     $light-disabled-text,
+  elevation:         #000000,
+  hint-text:         $light-disabled-text,
+  secondary-text:    $light-accent-text,
+  accent-text:       $light-accent-text,
+  icon:              $light-text,
+  icons:             $light-text,
+  text:              $light-text,
+  slider-min:        $light-text,
+  slider-off:        rgba($light-text, 0.3),
+  slider-off-active: rgba($light-text, 0.3),
+);
+
+// Dark bg
+$dark-background:     #ebf4ff;
+$dark-bg-lighter-5:   lighten($dark-background, 5%);
+$dark-bg-lighter-10:  lighten($dark-background, 10%);
+$dark-bg-lighter-20:  lighten($dark-background, 20%);
+$dark-bg-lighter-30:  lighten($dark-background, 30%);
+$light-bg-alpha-4:    rgba(#fafafa, 0.04);
+$light-bg-alpha-12:   rgba(#fafafa, 0.12);
+
+// Background palette for dark themes.
+$mat-dark-theme-background: (
+  background:               $dark-background,
+  status-bar:               $dark-bg-lighter-20,
+  app-bar:                  $dark-bg-lighter-5,
+  hover:                    $light-bg-alpha-4,
+  card:                     $dark-bg-lighter-5,
+  dialog:                   $dark-bg-lighter-5,
+  disabled-button:          $light-bg-alpha-12,
+  raised-button:            $dark-bg-lighter-5,
+  focused-button:           $light-focused,
+  selected-button:          $dark-bg-lighter-20,
+  selected-disabled-button: $dark-bg-lighter-30,
+  disabled-button-toggle:   $dark-bg-lighter-10,
+  unselected-chip:          $dark-bg-lighter-20,
+  disabled-list-option:     $dark-bg-lighter-10,
+);
+/////////////////////// Dark Theme Config ends ////////////////////////////////
+
+// Compute font config
+@include mat-core($fontConfig);
+
+// Theme Config
+
+body {
+  --primary-color: #0691e6;
+  --primary-lighter-color: #b4def8;
+  --primary-darker-color: #0374db;
+  --text-primary-color: #{$light-primary-text};
+  --text-primary-lighter-color: #{$dark-primary-text};
+  --text-primary-darker-color: #{$light-primary-text};
+}
+
+$mat-primary: (
+  main: #0691e6,
+  lighter: #410202,
+  darker: #0374db,
+  200: #0691e6, // For slide toggle,
+  contrast : (
+    main: $light-primary-text,
+    lighter: $dark-primary-text,
+    darker: $light-primary-text,
+  )
+);
+$theme-primary: mat-palette($mat-primary, main, lighter, darker);
+
+body {
+  --accent-color: #67bafb;
+  --accent-lighter-color: #d1eafe;
+  --accent-darker-color: #4aa3f9;
+  --text-accent-color: #{$dark-primary-text};
+  --text-accent-lighter-color: #{$dark-primary-text};
+  --text-accent-darker-color: #{$dark-primary-text};
+}
+
+$mat-accent: (
+  main: #67bafb,
+  lighter: #d1eafe,
+  darker: #4aa3f9,
+  200: #67bafb, // For slide toggle,
+  contrast : (
+    main: $dark-primary-text,
+    lighter: $dark-primary-text,
+    darker: $dark-primary-text,
+  )
+);
+$theme-accent: mat-palette($mat-accent, main, lighter, darker);
+
+body {
+  --warn-color: #ff8900;
+  --warn-lighter-color: #ffdcb3;
+  --warn-darker-color: #ff6c00;
+  --text-warn-color: #{$dark-primary-text};
+  --text-warn-lighter-color: #{$dark-primary-text};
+  --text-warn-darker-color: #{$dark-primary-text};
+}
+
+$mat-warn: (
+  main: #ff8900,
+  lighter: #ffdcb3,
+  darker: #ff6c00,
+  200: #ff8900, // For slide toggle,
+  contrast : (
+    main: $dark-primary-text,
+    lighter: $dark-primary-text,
+    darker: $dark-primary-text,
+  )
+);
+$theme-warn: mat-palette($mat-warn, main, lighter, darker);;
+
+$theme: mat-light-theme($theme-primary, $theme-accent, $theme-warn);
+$altTheme: mat-dark-theme($theme-primary, $theme-accent, $theme-warn);
+
+// Theme Init
+@include angular-material-theme($theme);
+
+.theme-alternate {
+  @include angular-material-theme($altTheme);
+}
+
+
+// Specific component overrides, pieces that are not in line with the general theming
+
+// Handle buttons appropriately, with respect to line-height
+.mat-raised-button, .mat-stroked-button, .mat-flat-button {
+  padding: 0 1.15em;
+  margin: 0 .65em;
+  min-width: 3em;
+  line-height: 36.4px
+}
+
+.mat-standard-chip {
+  padding: .5em .85em;
+  min-height: 2.5em;
+}
+
+.mat-expansion-panel-body {
+  padding: 10px !important;
+}
+
+.form-field {
+  box-sizing: border-box;;
+  width: 100%;
+  padding: 10px;
+}
+
+.search-controls-wrapper {
+  background: rgb(235, 235, 235);
+  padding: 20px;
+  border-bottom: 2px solid black;
+  margin-bottom:10px;
+}
+
+.table-container {
+  position: relative;
+  padding: 5px;
+  overflow: auto;
+}
+
+.my-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  border-spacing: 0;
+  border: 1px solid #ddd;
+  
+  tr {
+    border-bottom: rgb(0, 163, 68) 1px solid;
+    &:nth-child(even) {
+      background-color: rgb(233, 237, 252);
+    }
+
+    &:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+
+    td, th {
+      text-align: left;
+      padding: 5px 10px;
+    }
+  }
+}
+
+.my-ver-table {
+  width: 90%;
+  background-color: rgb(248, 248, 248);
+  border-collapse: collapse;
+  text-align: left;
+
+  tr {
+    border-radius: 1px rgb(0, 0, 75) solid;
+
+    th, td {
+      padding: 5px 10px;
+    }
+  }
+}
+
+.mat-dialog-container {
+  padding: 10px !important;
+}
+
+// side nav toggle button
+.nav-toggle-btn-container {
+  position: relative;
+  width: 4%;
+  height: 100%;
+
+  button {
+    z-index: 100;
+    position: fixed;
+    left: 15px;
+    //top: 5px;
+    transform-origin: left;
+    transform: rotateZ(90deg);
+    background: #c44040b9;
+    color: white;
+  }
+}
+
+.progress-container {
+  max-width: 100%;
+  margin: 5px auto;
+  header {
+      padding: 10px;
+      background-color: rgb(223, 223, 255);
+      color: rgb(59, 59, 59);
+  
+      a {
+          text-decoration: none;
+          cursor: pointer;
+          color: black;
+
+          &:hover {
+            border-bottom: solid 1px red;
+          }
+      }
+  }
+  
+  .progress-search-box {
+      border-bottom: 2px solid black;
+      padding: 10px;
+      background: #f3f3f3;;
+  }
+  
+  .chart-container {
+      margin-top: 30px;
+      /* margin-bottom: 10px; */
+      /* width: 100%; */
+      overflow: auto;
+      background: #f9f9f9;
+      padding: 10px;
+      box-shadow: 1px 3px 4px #c5c5c5;
+  }
+}
+
+.outer-container {
+  background-color: rgb(236, 236, 236);
+  padding-top: 20px;
+  .container {
+      position: relative;
+      box-sizing: border-box;
+      max-width: 850px;
+      margin: 10px auto;
+      padding: 5px;
+      background-color: rgb(250, 250, 250);
+      
+      h2 {
+          border-bottom: 2px solid black;
+      }
+  }
+}
+
+.paginator {
+  width: 100%;
+  padding: 5px;
+  background-color: rgb(238, 238, 238);
+}
+
+// for snackbar
+.error {
+  background-color: rgb(236, 0, 0);
+}
+
+.success {
+  background-color: green;
+}
+
+.error, .success {
+  position: relative;
+  box-sizing: border-box;
+  color: rgb(243, 243, 243);
+  font-weight: bolder;
+  padding: 30px;
+
+  .mat-simple-snackbar-action {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: rgb(172, 2, 2);
+    color: white;
+    font-family: sans-serif;
+    border-radius: 10%;
+  }
+}
+
+.link-icons {
+  display: inline-block;
+  margin-right: 5px;
+  margin-bottom: -5px;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+}
+
+.center-img {
+  display: block;
+  width: 150px;
+  height: 150px;
+  margin: 10px auto;
+}

@@ -1,0 +1,62 @@
+<div class="outer-container">
+    <div class="container">
+        <div fxLayout="row"
+        fxLayoutAlign="start"
+        fxLayout.lt-md="column"
+        fxLayoutAlign.lt-md="center"
+        fxLayoutGap.lt-md="5px"
+        class="search-controls-wrapper">
+            <b>Search by date and time</b>
+            &nbsp;&nbsp;
+            <div>
+                <input [disabled]="inProcess" type="date" #dateInput (change)="date=dateInput.valueAsDate; searchAppintments()">
+                &nbsp;
+                <select [disabled]="inProcess" [(ngModel)]="drPracTimeName" (change)="searchAppintments()">
+                    <option *ngFor="let time of drPracTimes" [value]="time.drPracTimeName">
+                        {{time.drPracTimeName + ' ' + time.drPracStartTime + '-' + time.drPracEndTime}}
+                    </option>
+                </select>
+            </div>
+        </div>
+        <div>
+            filter <input type="text" #input (keyup)="filterAppointments(input.value)">
+        </div>
+        <div class="table-container">
+            <table class="my-table">
+                <thead>
+                    <tr>
+                        <td colspan="7">
+                            <h2>Appointments List</h2>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Seq. No.</th>
+                        <th>Pat. Name</th>
+                        <th>Status</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let ap of appointments; let i=index">
+                        <td>{{i+1}}</td>
+                        <td>{{ap.patName}}</td>
+                        <td [ngClass]="{
+                            'pending-appoint': ap.appointStatus === 'pending',
+                            'waiting-appoint': ap.appointStatus === 'waiting',
+                            'done-appoint': ap.appointStatus === 'done',
+                            'current-appoint': ap.appointStatus === 'current',
+                            'rejected-appoint': ap.appointStatus === 'rejected'
+                        }">
+                            {{ap.appointStatus}}
+                        </td>
+                        <td>
+                            <a [routerLink]="[appointDetailRoute, {appointId: ap.appointId}]">
+                                View
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

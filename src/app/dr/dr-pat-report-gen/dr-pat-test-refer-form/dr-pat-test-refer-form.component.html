@@ -1,0 +1,57 @@
+<div fxLayout='column' fxLayoutGap="5px" class="test-form-container">
+  <div fxLayout="row" fxLayoutAlign="space-between">
+    <h3>Pat Lab Tests</h3>
+    <button [disabled]="inProcess" (click)="resetLabTests(true)">
+      <img src='../../../../assets/img/icons/refresh2.png' width="25px" height="25px">
+    </button>
+  </div>    
+    <table class="my-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Fee</th>
+          <th>Referred date</th>
+          <th>Submit date</th>
+          <th>Result</th>
+          <th>Attachment</th>
+          <th>Add-Result</th>
+          <th>Remove</th>
+        </tr>
+      </thead>
+      <tbody *ngIf="patLabTests">
+        <tr *ngFor="let test of patLabTests">
+          <td>{{test.labTestName}}</td>
+          <td>{{test.labTestFee}}</td>
+          <td>{{test.labTestReferDateTime}}</td>
+          <td>{{test.labTestSubmitDateTime}}</td>
+          <td>{{test.labTestResult}}</td>
+          <td>
+            <ng-container *ngIf="test.attachmentUri; else noAttachment">
+              <a [href]="test.attachmentUri" target="_blank">Attachment</a>
+            </ng-container>
+            <ng-template #noAttachment>
+              no-attachment
+            </ng-template>
+          </td>
+          <td><button (click)="addTestResult(test.labTestId)">Add Result</button></td>
+          <td><button (click)="removeLabTest(test.labTestId)">X</button></td>
+        </tr>   
+      </tbody>
+    </table>
+
+    <div [formGroup]="patReferTestForm"  fxLayout="row" fxLayoutAlign="space-between">
+      <mat-form-field class="form-fields" appearance="outline">
+        <mat-label>Test Name</mat-label>
+        <input type="text" matInput formControlName="labTestName" [matAutocomplete]="labTestNameAutocomplete">
+        <mat-autocomplete #labTestNameAutocomplete="matAutocomplete">
+          <mat-option *ngFor="let testName of filteredTestNames | async" [value]="testName">
+            {{ testName }}
+          </mat-option>
+        </mat-autocomplete>
+      </mat-form-field>
+      <div>
+        <button [disabled]="inProcess" mat-stroked-button (click)="referLabTest()"
+        [disabled]="(currentReportId === null)">Refer Test</button>
+      </div>
+    </div>
+</div>

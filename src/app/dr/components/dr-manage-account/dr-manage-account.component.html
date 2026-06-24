@@ -1,0 +1,86 @@
+<div>
+    <app-view-profile></app-view-profile>
+</div>
+<div class="dr-detail-wrapper">
+    <div
+    class="dr-detail-header"
+    fxLayout="row"
+    fxLayoutAlign="space-between start">
+        <h2>Dr. Details</h2>
+        <div>
+            <button [disabled]="inProcess" *ngIf="!isEdit" (click)="isEdit=true;">Edit</button>
+            <button [disabled]="inProcess" *ngIf="isEdit" (click)="resetDrDetailUpdateModel();">Done</button>
+        </div>
+    </div>
+    <div
+    class="dr-detail"
+    fxLayout="row"
+    fxLayoutAlign="row"
+    fxLayoutGap="200px"
+    fxLayout.lt-md="column"
+    fxLayoutGap.lt-md="10px"
+    *ngIf="drDetailView!=null">
+        <div fxLayout="column">
+            <label>Qualification</label>
+            <p *ngIf="!isEdit">{{drDetailView.drQualification}}</p>
+
+            <mat-form-field *ngIf="isEdit">
+                <input matInput type="text" [(ngModel)]="drDetailUpdateModel.drQualification">
+            </mat-form-field>
+
+            <label>Experience</label>
+            <p *ngIf="!isEdit">{{drDetailView.drExperience}}</p>
+
+            <mat-form-field *ngIf="isEdit">
+                <input matInput type="text" [(ngModel)]="drDetailUpdateModel.drExperience">
+            </mat-form-field>
+
+            <label>Specialty</label>
+            <p *ngIf="!isEdit">{{drDetailView.drSpecialty}}</p>
+
+            <mat-form-field *ngIf="isEdit">
+              <input matInput type="text" [(ngModel)]="drDetailUpdateModel.drSpecialty">
+          </mat-form-field>
+
+          <label>Tell more about your services</label>
+          <p *ngIf="!isEdit">{{drDetailView.drDescription}}</p>
+
+            <mat-form-field *ngIf="isEdit">
+                <input matInput type="text" [(ngModel)]="drDetailUpdateModel.drDescription">
+            </mat-form-field>
+
+            <label *ngIf="!isEdit">Your Status</label>
+            <p *ngIf="!isEdit">
+                {{ (drDetailView.isVerified)? 'You are verified!' : 'Not varified yet.' }}
+            </p>
+        </div>
+        <div fxLayout="column">
+            <label>Fee</label>
+            <p *ngIf="!isEdit">{{drDetailView.drFee}}</p>
+
+            <mat-form-field *ngIf="isEdit">
+                <input matInput type="number" [(ngModel)]="drDetailUpdateModel.drFee">
+            </mat-form-field>
+
+            <label>Average check time</label>
+            <p *ngIf="!isEdit">{{drDetailView.drAvgCheckTime}}</p>
+
+            <mat-form-field *ngIf="isEdit">
+                <input matInput type="number" min="5" max="30" [(ngModel)]="drDetailUpdateModel.drAvgCheckTime">
+            </mat-form-field>
+
+            <label>Available </label>
+            <p *ngIf="!isEdit">{{ (drDetailView.isVisible) ? 'Yes': 'No' }}</p>
+
+            <mat-checkbox *ngIf="isEdit"
+            [(ngModel)]="drDetailUpdateModel.isVisible">
+            </mat-checkbox>
+
+            <p *ngIf="!isEdit">Last Updated On:&nbsp;&nbsp;{{drDetailView.updateDate}}</p>
+
+            <button mat-raised-button [disabled]="inProcess"
+            (click)="updateDrDetails()" *ngIf="isEdit" mat-button>
+            Update</button>
+        </div>
+    </div>
+</div>

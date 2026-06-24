@@ -1,0 +1,52 @@
+<div class="outer-container">
+    <div class="container">
+        <h2>All Visits</h2>
+        <div class="visit-search-box">
+            Year: 
+            <select [disabled]="inProcess" [(ngModel)]="visitsYear" (change)="searchVisits()">
+                <option *ngFor="let y of yearArray" [value]="y">
+                    {{y}}
+                </option>
+            </select>
+            Month: 
+            <select [disabled]="inProcess" [(ngModel)]="visitsMonth" (change)="searchVisits()">
+                <option *ngFor="let m of monthsArray" [value]="m">
+                    {{m}}
+                </option>
+            </select>
+        </div>
+        <br>
+        <div *ngIf="visits">
+            <div class="table-container">
+                <table *ngFor="let visitGroup of visits" class="my-table">
+                    <thead>
+                        <tr>
+                            <th colspan="5" style="text-align: center;">{{visitGroup.visitDate}}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let visit of visitGroup.visitsList">
+                            <td>
+                                <img [src]="visit.patProfilePicUri" alt="" width="40" height="40">
+                                &nbsp;
+                                <span>{{visit.patName}}</span>
+                            </td>
+                            <td>
+                                <p>{{visit.drPracTimeName}}</p>
+                            </td>
+                            <td>
+                                <a [routerLink]="[reportViewRoute, {reportId: visit.patReportId}]">View Report</a>
+                            </td>
+                            <td>
+                                <a [routerLink]="[appointViewRoute, {appointId: visit.appointId}]">View Appoint</a>
+                            </td>
+                            <td>
+                                <a [routerLink]="[paymentViewRoute, {paymentId: visit.paymentId}]">View Payment</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

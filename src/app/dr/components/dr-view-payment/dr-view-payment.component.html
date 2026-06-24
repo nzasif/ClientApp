@@ -1,0 +1,38 @@
+<div class="outer-container">
+    <div class="container">
+        <div class="table-container">
+            <table class="my-table">
+                <thead>
+                    <tr><th colspan="2" style="text-align: center;">Payment Detail</th></tr>
+                </thead>
+                <tbody *ngIf="payment">
+                    <tr>
+                        
+                    <tr>
+                        <th>Dr. Fee</th>
+                        <td>{{payment.drFee}}</td>
+                    </tr>
+                    <tr>
+                        <th>Lab. Fee</th>
+                        <td>{{payment.labFee}}</td>
+                    </tr>
+                    <tr>
+                        <th>Xray Fee</th>
+                        <td>{{payment.xrayFee}}</td>
+                    </tr>
+                    <tr>
+                        <th>Drugs Fee</th>
+                        <td>{{payment.drugsPrice}}</td>
+                    </tr>
+                    <tr>
+                        <th><u>Total Amount</u></th>
+                        <td>{{payment.totalAmount}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div>
+            <button mat-stroked-button (click)="location.back()">Back</button>
+        </div>
+    </div>
+</div>

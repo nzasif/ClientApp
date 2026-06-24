@@ -1,0 +1,22 @@
+<div *ngIf="patMedHistories" class="history-container">
+    <div *ngFor="let history of patMedHistories; let i=index"
+      class="history">
+      <div class="history-title" fxLayout="row"
+        fxLayoutAlign="space-between start">
+        <p>Date: {{history.reportDate }}</p>
+        <div fxLayout="row" fxLayoutAlign="space-between start">
+          <p>Dr. <b>{{ history.drName }}</b> &nbsp;&nbsp;&nbsp;</p>
+          <p>Specialist of <i>{{ history.drSpecialty }}</i></p>
+        </div>
+      </div>
+      <div class="diagnosis-container">
+        <h4> Diagnosis </h4>
+        <p> {{history.diagnosis}} </p>
+      </div>
+      <div class="report-link">
+        <a [routerLink]="[ viewReportRoute, {reportId: history.reportId} ]">
+          View Complete Report
+        </a>
+      </div>
+    </div>
+</div>

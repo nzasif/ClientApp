@@ -1,0 +1,96 @@
+<div class="container">
+    <ng-container *ngIf="staffViewModel!=null" else nullStaffView>
+        <div fxLayout="column" fxLayoutGap="10px"
+        class="staff-intro">
+            <div class="img-sec">
+                <img [src]="staffViewModel.profilePicUri==null ? 
+                    '../../../../assets/img/icons/avatar.png' :
+                    staffViewModel.profilePicUri">
+                <button class="img-change-btn" (click)="setProfilePic()">Edit</button>
+            </div>
+        </div>
+        <div class="detail-sec">
+            <table class="my-ver-table">
+                <tr>
+                    <th colspan="2" style="text-align: center;"><h2>Staff Detail</h2></th>
+                </tr>
+                <tr>
+                    <th>
+                        User Name
+                    </th>
+                    <td>
+                        {{staffViewModel.userName}}
+                    </td>
+                </tr>
+                <tr>
+                    <th>
+                        Phone Number
+                    </th>
+                    <td>
+                        {{staffViewModel.phoneNumber}}
+                    </td>
+                </tr>
+                <tr>
+                    <th>
+                        Address
+                    </th>
+                    <td>
+                        {{staffViewModel.street}}, {{staffViewModel.city}}, {{staffViewModel.province}}
+                    </td>
+                </tr>
+                <tr>
+                    <th>
+                        Gender
+                    </th>
+                    <td>
+                        {{staffViewModel.gender}}
+                    </td>
+                </tr>
+                <tr>
+                    <th>
+                        Salary
+                    </th>
+                    <td>
+                        {{staffViewModel.staffSalary}}
+                    </td>
+                </tr>
+                <tr>
+                    <th>
+                        Date of Birth
+                    </th>
+                    <td>
+                        {{staffViewModel.DOB}}
+                    </td>
+                </tr>
+                <tr>
+                    <th>
+                        Staff Roles
+                    </th>
+                    <td>
+                        <span *ngFor="let role of staffViewModel.roles">
+                            {{role}},&nbsp;
+                        </span>
+                    </td>
+                </tr>
+                <tr>
+                    <th>
+                        Password
+                    </th>
+                    <td>
+                        {{staffViewModel.password}}
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <button (click)="location.back()">Back</button>
+                    </td>
+                    <td>
+                    </td>
+                </tr>
+            </table>
+        </div>    
+    </ng-container>
+    <ng-template #nullStaffView>
+        <h2>Nothing to display</h2>
+    </ng-template>    
+</div>

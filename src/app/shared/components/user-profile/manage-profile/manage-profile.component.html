@@ -1,0 +1,95 @@
+<div class="manage-profile-container">
+    <div  class="basic-info-form">
+        <h3>Edit Profile</h3>
+        <div [formGroup]="updateProfileForm"
+            fxLayout="row"
+            fxLayoutGap="50px"
+            fxLayout.lt-md="column"
+            fxLayoutGap.lt-md="10px">
+    
+            <div fxLayout="column">
+                <mat-form-field appearance="outline">
+                  <mat-label>Full Name</mat-label>
+                  <input matInput type="text" formControlName="fullName" minlength="5">
+                  <mat-error *ngIf="fullName.hasError('required')">full name can not be empty</mat-error>
+                </mat-form-field>
+        
+                <mat-form-field appearance="outline">
+                    <mat-label>Phone Number</mat-label>
+                    <input matInput
+                    placeholder="Phone number" type="text" formControlName="phoneNumber">
+                    <mat-error *ngIf="phoneNumber.hasError('invalid')">
+                        {{phoneNumber.errors?.invalid.value}}
+                    </mat-error>
+                </mat-form-field>
+        
+                <mat-form-field>
+                    <mat-label>Date of birth</mat-label>
+                    <input matInput [matDatepicker]="picker"
+                        formControlName="DOB">
+                    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+                    <mat-error *ngIf="DOB.hasError('invalidDate')">{{ DOB.errors?.invalidDate.value }}</mat-error>
+                    <mat-error *ngIf="DOB.hasError('futureDate')">{{ DOB.errors?.futureDate.value }}</mat-error>
+                    <mat-error *ngIf="DOB.hasError('ageLimitExceed')">{{ DOB.errors?.ageLimitExceed.value }}</mat-error>
+                </mat-form-field>
+                <p>Gender</p>
+                <mat-radio-group formControlName="gender">
+                    <mat-radio-button value="male">
+                        male
+                    </mat-radio-button>
+                    <mat-radio-button [value]="'female'">
+                        female
+                    </mat-radio-button>
+                    <mat-radio-button [value]="'other'">
+                        other
+                    </mat-radio-button>
+                </mat-radio-group>
+            </div>
+    
+            <div fxLayout="column">
+                <mat-form-field appearance="outline">
+                    <mat-label>City</mat-label>
+                    <mat-select placeholder="city" formControlName="city">
+                        <mat-option [value]="'Bannu'">Bannu</mat-option>
+                        <mat-option [value]="'Lahore'">Lahore</mat-option>
+                        <mat-option [value]="'Karachi'">Karachi</mat-option>
+                    </mat-select>
+                </mat-form-field>
+                
+                <mat-form-field appearance="outline">
+                    <mat-label>Province</mat-label>
+                    <mat-select placeholder="province" formControlName="province">
+                        <mat-option [value]="'KPK'">KPK</mat-option>
+                        <mat-option [value]="'Punjab'">Punjab</mat-option>
+                        <mat-option [value]="'Sindh'">Sindh</mat-option>
+                        <mat-option [value]="'Blochistan'">Balochistan</mat-option>
+                    </mat-select>
+                </mat-form-field>
+                
+                <mat-form-field appearance="outline">
+                    <mat-label>Stree</mat-label>
+                    <input matInput placeholder="street" type="text" formControlName="street">
+                </mat-form-field>
+                <button [disabled]="inProcess" mat-raised-button (click)="updateProfile()">Update Profile</button>
+            </div>
+        </div>
+        
+    </div>
+
+    <div>
+        <app-change-user-name [userName]="userProfile.userName"></app-change-user-name>
+    </div>
+
+    <div>
+        <app-change-email [email]="userProfile.email"></app-change-email>
+    </div>
+
+    <div>
+        <app-set-profile-pic [profilePicUri]="userProfile.profilePicUri"></app-set-profile-pic>
+    </div>
+
+    <div>
+        <app-change-password></app-change-password>
+    </div>
+</div>

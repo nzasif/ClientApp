@@ -1,0 +1,46 @@
+<section class="topbar">
+    <app-dashboard-header
+        [topNavLinks]="topNavLinks" 
+        [headerTitle]="headerTitle" 
+        [headerMenu]="headerMenu">
+    </app-dashboard-header>
+</section>
+
+<mat-sidenav-container  class="dashboard-content">
+    <mat-sidenav #nav>
+        <span (click)="nav.close()">
+            &lt;&lt;&lt;
+        </span>
+        <app-dashboard-nav
+            [sideNavLinks] = "sideNavLinks">
+        </app-dashboard-nav> 
+    </mat-sidenav>
+    <mat-sidenav-content>
+        <div class="nav-toggle-btn-container">
+            <button  mat-raised-button (click)="nav.open()">Control pannel</button>
+        </div>
+        <main fxFlex='96%'>
+            <router-outlet></router-outlet>
+        </main>
+    </mat-sidenav-content>
+</mat-sidenav-container>
+
+<!-- <mat-drawer-container> -->
+    <!-- will show dynamicaly (by clicking toggle side nav button) -->
+    <!-- <mat-drawer #drawer [mode]="'over'">
+        <nav> 
+            <app-dashboard-nav
+                [sideNavLinks] = "sideNavLinks">
+            </app-dashboard-nav> 
+        </nav>
+    </mat-drawer>
+    <mat-drawer-content class="container" fxLayout="row" fxLayoutAlign='space-between'>
+      <div class="nav-toggle-btn-container" width="20px">
+        <button  mat-raised-button (click)="drawer.toggle()">Control pannel</button>
+      </div>
+        
+        <main fxFlex='96%'>
+            <router-outlet></router-outlet>
+        </main>
+    </mat-drawer-content>
+</mat-drawer-container> -->

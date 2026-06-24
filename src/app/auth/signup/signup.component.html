@@ -1,0 +1,144 @@
+<div
+class="container"
+fxLayout="row"
+fxLayoutAlign="center center">
+  <mat-card class="form-container">
+    <h2>Signup</h2>
+    <form [formGroup]="signupForm">
+      <div
+      fxLayout="row"
+      fxLayoutAlign="center"
+      fxLayout.lt-md="column"
+      fxLayoutGap="15px"
+      >
+        <div fxLayout="column">
+          <mat-form-field>
+            <mat-label>Full Name</mat-label>
+            <input matInput type="text" formControlName="fullName" required minLength="4">
+            <mat-error></mat-error>
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>User Name</mat-label>
+            <input matInput type="text" formControlName="userName" required minLength="6">
+            <mat-error></mat-error>
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Email</mat-label>
+            <input matInput type="email" formControlName="email" required>
+            <mat-error *ngIf="email.hasError('email')">
+              please provide a valid email.
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Phone</mat-label>
+            <input matInput type="tel" formControlName="phoneNumber">
+            <mat-error *ngIf="phoneNumber.hasError('invalid') && !(phoneNumber.hasError('required'))">
+              {{ phoneNumber.errors?.invalid.value }}
+            </mat-error>
+            <mat-error *ngIf="phoneNumber.hasError('required')">
+              phone number is required
+            </mat-error>
+          </mat-form-field>
+
+          <div>
+            <p>Gender</p>
+            <mat-radio-group formControlName="gender">
+              <mat-radio-button [value]="'male'">Male &nbsp;</mat-radio-button>
+              <mat-radio-button [value]="'female'">Female &nbsp;</mat-radio-button>
+              <mat-radio-button [value]="'other'">Other &nbsp;</mat-radio-button>
+            </mat-radio-group>
+            <mat-error *ngIf="gender.hasError('required')">
+              gender is required
+            </mat-error>
+          </div>
+
+          <mat-form-field>
+            <mat-label>Date of birth</mat-label>
+            <input matInput [matDatepicker]="picker"
+                formControlName="DOB">
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+            <mat-error *ngIf="DOB.hasError('required')">
+              DOB. is required
+            </mat-error>
+            <mat-error *ngIf="DOB.hasError('invalidDate')">{{ DOB.errors?.invalidDate.value }}</mat-error>
+            <mat-error *ngIf="DOB.hasError('futureDate')">{{ DOB.errors?.futureDate.value }}</mat-error>
+            <mat-error *ngIf="DOB.hasError('ageLimitExceed')">{{ DOB.errors?.ageLimitExceed.value }}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div fxLayout="column">
+          <mat-form-field>
+            <mat-label>City</mat-label>
+            <mat-select formControlName="city">
+              <mat-option [value]="'Bannu'">Bannu</mat-option>
+              <mat-option [value]="'Karachi'">Karachi</mat-option>
+              <mat-option [value]="'Lahore'">Lahore</mat-option>
+            </mat-select>
+            <mat-error *ngIf="city.hasError('required')">
+              city is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Province</mat-label>
+            <mat-select formControlName="province">
+              <mat-option [value]="'KPK'">KPK</mat-option>
+              <mat-option [value]="'Punjab'">Punjab</mat-option>
+              <mat-option [value]="'Sindh'">Sindh</mat-option>
+              <mat-option [value]="'Sindh'">Balochistan</mat-option>
+            </mat-select>
+            <mat-error *ngIf="province.hasError('required')">
+              province is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Street</mat-label>
+            <input matInput type="text" formControlName="street">
+            <mat-error *ngIf="street.hasError('required')">
+              street is required
+            </mat-error>
+            <mat-error *ngIf="street.hasError('minLength') && !(street.hasError('required'))">
+              street name should be at least 6 characters
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Password</mat-label>
+            <input matInput type="password" formControlName="password">
+            <mat-error *ngIf="password.hasError('required')">
+              password is required
+            </mat-error>
+            <mat-error *ngIf="password.hasError('minLength') && !(password.hasError('required'))">
+              password should be at least 4 characters
+            </mat-error>
+          </mat-form-field>
+
+          <div>
+            <p>Register as</p>
+            <mat-radio-group formControlName="role">
+              <mat-radio-button [value]="'NORMALUSER'">User &nbsp;</mat-radio-button>
+              <mat-radio-button [value]="'DR'">Dr. &nbsp;</mat-radio-button>
+            </mat-radio-group>
+            <mat-error></mat-error>
+          </div>
+        </div>
+      </div>
+
+      <div fxLayout="row" style="padding-top: 10px;">
+        <button [disabled]="inProcess"
+        mat-stroked-button (click)="signup()">
+          Signup
+        </button>
+        <div style="margin: 10px;">
+          Already have an account,
+          <a [routerLink]="[ loginRoute ]">Login</a>
+        </div>
+      </div>
+    </form>
+  </mat-card>
+</div>

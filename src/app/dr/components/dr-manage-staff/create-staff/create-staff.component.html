@@ -1,0 +1,113 @@
+<div class="outer-container">
+    <div class="container">
+        <h2>Create new Staff</h2>
+        <p>{{msg}}</p>
+        <div
+        fxLayout="row"
+        fxLayoutAlign="space-between start"
+        fxLayout.lt-md="column"
+        fxLayoutAlign.lt-md="center"
+        [formGroup]="staffCreateForm">
+            <div
+            fxLayout="column"
+            fxFlex="48%"
+            fxFlex.lt-md="100%">
+                <mat-form-field appearance="outline" class="form-field">
+                    <mat-label>Full Name</mat-label>
+                    <input matInput type="text" formControlName="fullName" minlength="4" required>
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="form-field">
+                    <mat-label>User Name</mat-label>
+                    <input matInput type="text" formControlName="userName" required minlength="4">
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="form-field">
+                    <mat-label>Email</mat-label>
+                    <input matInput type="email" formControlName="email" required>
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="form-field">
+                    <mat-label>Phone Number</mat-label>
+                    <input matInput type="tel" formControlName="phoneNumber">
+                    <mat-error *ngIf="phoneNumber.hasError('invalid') && !(phoneNumber.hasError('required'))">
+                        {{ phoneNumber.errors?.invalid.value }}
+                      </mat-error>
+                      <mat-error *ngIf="phoneNumber.hasError('required')">
+                        phone number is required
+                      </mat-error>
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="form-field">
+                    <mat-label>Staff salary</mat-label>
+                    <input matInput type="number" formControlName="staffSalary">
+                    <mat-error *ngIf="staffSalary.hasError('invalidNumber')">
+                        {{staffSalary.errors?.invalidNumber}}
+                      </mat-error>
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="form-field">
+                    <mat-label>Date of birth</mat-label>
+                    <input matInput [matDatepicker]="picker"
+                        formControlName="DOB">
+                    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+                    <mat-error *ngIf="DOB.hasError('invalidDate')">{{ DOB.errors?.invalidDate.value }}</mat-error>
+                    <mat-error *ngIf="DOB.hasError('futureDate')">{{ DOB.errors?.futureDate.value }}</mat-error>
+                    <mat-error *ngIf="DOB.hasError('ageLimitExceed')">{{ DOB.errors?.ageLimitExceed.value }}</mat-error>
+                </mat-form-field>
+            </div>
+            <div
+            fxLayout="column"
+            fxFlex="48%"
+            fxFlex.lt-md="100%">
+                <div>
+                    <h4>Staff Roles:</h4>
+                    <ul>
+                        <li *ngFor="let role of staffRoles let i=index">
+                            <mat-checkbox [checked]="role.selected" (change)="updateSelectedRoles(i)">
+                                {{role.name}}
+                            </mat-checkbox>
+                        </li>
+                    </ul>
+                </div>
+                <div fxLayout="row wrap" fxLayoutAlign="space-between">
+                    <mat-form-field class="form-field">
+                        <mat-label>City</mat-label>
+                        <mat-select formControlName="city" [value]="city.value">
+                            <mat-option [value]="'Bannu'">Bannu</mat-option>
+                            <mat-option [value]="'Lahore'">Lahore</mat-option>
+                            <mat-option [value]="'Karachi'">Karachi</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <mat-form-field class="form-field">
+                        <mat-label>Province</mat-label>
+                        <mat-select formControlName="province" [value]="province.value">
+                            <mat-option [value]="'KPK'">KPK</mat-option>
+                            <mat-option [value]="'Punjab'">Punjab</mat-option>
+                            <mat-option [value]="'Sindh'">Sindh</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <mat-form-field appearance="standard" class="form-field">
+                    <mat-label>Street</mat-label>
+                    <input matInput type="text" formControlName="street">
+                </mat-form-field>
+                <p>Gender</p>
+                <mat-radio-group formControlName="gender">
+                    <mat-radio-button value="male">
+                        male
+                    </mat-radio-button>
+                    <mat-radio-button [value]="'female'">
+                        female
+                    </mat-radio-button>
+                    <mat-radio-button [value]="'other'">
+                        other
+                    </mat-radio-button>
+                </mat-radio-group>
+                <mat-form-field appearance="outline" class="form-field">
+                    <mat-label>Password</mat-label>
+                    <input matInput type="text" formControlName="password">
+                </mat-form-field>
+                <div class="buttons" fxLayout="row" fxLayoutAlign="space-between">
+                    <button mat-stroked-button (click)="location.back()">Back</button>
+                    <button mat-stroked-button (click)="createStaff()">Create Staff</button>
+                </div>
+            </div>
+    </div>
+</div>

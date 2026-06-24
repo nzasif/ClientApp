@@ -1,0 +1,111 @@
+<div class="progress-container">
+    <header fxLayout="row" fxLayoutAlign="space-between">
+        <h2>Yearly Progress</h2>
+        <a [routerLink]="[monthlyProgressRoute]">View Monthly Progress</a>
+    </header>
+    <div class="progress-search-box" fxLayout="row" fxLayoutGap="20px">
+        <div>
+            Year: 
+            <select [disabled]="inProcess" [(ngModel)]="progressYear" (change)="getYearlyProgress()">
+                <option *ngFor="let y of yearArray" [value]="y">
+                    {{y}}
+                </option>
+            </select>
+        </div>
+    </div>
+    <div *ngIf="appointYearlyData" class="chart-container">
+        <ngx-charts-bar-vertical
+        [view]="[1100,500]"
+        [results]="appointYearlyData"
+        [xAxisLabel]="'Month'"
+        [yAxisLabel]="'Appointments'"
+        [legendTitle]="'Appointments'"
+        [legend]="true"
+        [showXAxisLabel]="true"
+        [showYAxisLabel]="true"
+        [xAxis]="true"
+        [yAxis]="true"
+        [gradient]="true">
+        </ngx-charts-bar-vertical>
+    </div>
+     
+    <div *ngIf="visitsYearlyData" class="chart-container">
+        <ngx-charts-bar-vertical
+        [view]="[1100,500]"
+        [results]="visitsYearlyData"
+        [xAxisLabel]="'Month'"
+        [yAxisLabel]="'Total Visits'"
+        [legendTitle]="'Visits'"
+        [legend]="true"
+        [showXAxisLabel]="true"
+        [showYAxisLabel]="true"
+        [xAxis]="true"
+        [yAxis]="true"
+        [gradient]="true">
+        </ngx-charts-bar-vertical>
+    </div>
+    
+    <div *ngIf="drFeeYearlyData" class="chart-container">
+        <ngx-charts-bar-vertical
+        [view]="[1100,500]"
+        [results]="drFeeYearlyData"
+        [xAxisLabel]="'Month'"
+        [yAxisLabel]="'Fee'"
+        [legendTitle]="'Dr. Fee Profit'"
+        [legend]="true"
+        [showXAxisLabel]="true"
+        [showYAxisLabel]="true"
+        [xAxis]="true"
+        [yAxis]="true"
+        [gradient]="true">
+        </ngx-charts-bar-vertical>
+    </div>
+    
+    <div *ngIf="drugProfitYearlyData" class="chart-container">
+        <ngx-charts-bar-vertical
+        [view]="[1100,500]"
+        [results]="drugProfitYearlyData"
+        [xAxisLabel]="'Month'"
+        [yAxisLabel]="'Profit'"
+        [legendTitle]="'Drugs Profit'"
+        [legend]="true"
+        [showXAxisLabel]="true"
+        [showYAxisLabel]="true"
+        [xAxis]="true"
+        [yAxis]="true"
+        [gradient]="true">
+        </ngx-charts-bar-vertical>
+    </div>
+    
+    <div *ngIf="labFeeYearlyData" class="chart-container">
+        <ngx-charts-bar-vertical
+        [view]="[1100,500]"
+        [results]="labFeeYearlyData"
+        [xAxisLabel]="'Month'"
+        [yAxisLabel]="'Total Fee collected'"
+        [legendTitle]="'Lab Fees'"
+        [legend]="true"
+        [showXAxisLabel]="true"
+        [showYAxisLabel]="true"
+        [xAxis]="true"
+        [yAxis]="true"
+        [gradient]="true">
+        </ngx-charts-bar-vertical>
+    </div>
+    
+    <div *ngIf="xrayFeeYearlyData" class="chart-container">
+        <ngx-charts-bar-vertical
+        [view]="[1100,500]"
+        [results]="xrayFeeYearlyData"
+        [xAxisLabel]="'Month'"
+        [yAxisLabel]="'Total Fee collected'"
+        [legendTitle]="'Xray Fees'"
+        [legend]="true"
+        [showXAxisLabel]="true"
+        [showYAxisLabel]="true"
+        [xAxis]="true"
+        [yAxis]="true"
+        [gradient]="true">
+        </ngx-charts-bar-vertical>
+    </div>    
+</div>
